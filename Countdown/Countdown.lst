@@ -10,7 +10,7 @@ Current file: Countdown.asm
 000000r 2               ; =============================================================================
 000000r 2               ;
 000000r 2               ;   CPU:       WDC 65C02S at 1 MHz
-000000r 2               ;   ROM:       AC6502 BIOS v1.6, with the Keypad Card overlaying the top
+000000r 2               ;   ROM:       AC6502 BIOS v1.8, with the Keypad Card overlaying the top
 000000r 2               ;   Assembler: ca65 (cc65 toolchain) — := for an address, = for a value
 000000r 2               ;
 000000r 2               ;   Every address on this machine that has a name, and nothing else.  If a
@@ -174,11 +174,12 @@ Current file: Countdown.asm
 000000r 2               BRK_PTR             := $0302             ; 2 bytes — BRK handler vector
 000000r 2               NMI_PTR             := $0304             ; 2 bytes — NMI handler vector
 000000r 2               
-000000r 2               ;   What the boot probe actually found.  On a KIM with the Serial Card fitted
-000000r 2               ;   this reads $10, and on one without it reads $00.  It never reads anything
-000000r 2               ;   else, because the other seven cards cannot be present on this machine —
-000000r 2               ;   the Keypad Card is in the slot.  Test it before calling anything that
-000000r 2               ;   needs the serial port:
+000000r 2               ;   What the boot probe actually found.  On the standard KIM, Serial Card
+000000r 2               ;   fitted, this reads $10, and without it $00.  The family's other cards can
+000000r 2               ;   still be fitted, and then their bits are set too: a Storage Card gives
+000000r 2               ;   $18, a Sound Card $50.  (BIOS 1.6 read $50 with no Sound Card at all,
+000000r 2               ;   taking the empty slot's open bus for a SID; 1.7 does not.)  Test it before
+000000r 2               ;   calling anything that needs the serial port:
 000000r 2               ;
 000000r 2               ;       lda HW_PRESENT
 000000r 2               ;       and #HW_SC
@@ -187,8 +188,8 @@ Current file: Countdown.asm
 000000r 2               HW_PRESENT          := $030D             ; 1 byte — hardware present bitmask
 000000r 2               
 000000r 2               HW_SC               = %00010000          ; Serial Card — the only bit a KIM sets
-000000r 2               ; The rest of the bitmask, so a $10 on screen is legible.  None of these can
-000000r 2               ; ever be set on a KIM:
+000000r 2               ; The rest of the bitmask, so a $10 on screen is legible.  The standard KIM
+000000r 2               ; sets none of these:
 000000r 2               HW_RAM_L            = %00000001          ; Banked RAM low
 000000r 2               HW_RAM_H            = %00000010          ; Banked RAM high
 000000r 2               HW_RTC              = %00000100          ; Real-time clock
@@ -317,8 +318,8 @@ Current file: Countdown.asm
 000000r 2               SC_STATUS_RDRF      = %00001000          ; Receiver full — a byte is waiting
 000000r 2               
 000000r 2               ; --- What this machine does not have ---
-000000r 2               ;   No video card, no sound, no storage, no real-time clock, no VIA, no
-000000r 2               ;   joysticks, and no banked RAM.  The Kernal entries that drive them are
+000000r 2               ;   As standard, no video card, no sound, no storage, no real-time clock, no
+000000r 2               ;   VIA, no joysticks, and no banked RAM.  The Kernal entries that drive them are
 000000r 2               ;   still in ROM and still safe to call — they check HW_PRESENT and return —
 000000r 2               ;   but they will do nothing, so there is no reason to call them, and no
 000000r 2               ;   reason for their names to be in this file.
