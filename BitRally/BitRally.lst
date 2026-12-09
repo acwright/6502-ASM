@@ -306,7 +306,7 @@ Current file: BitRally.asm
 000000r 2               
 000000r 2               ; --- Serial Card (io5, $9000-$9003, optional) ---
 000000r 2               ;   R6551AP ACIA.  Use Chrout and PrintStr rather than these; they are here
-000000r 2               ;   for the episode that looks underneath.
+000000r 2               ;   for a program that drives the ACIA itself.
 000000r 2               
 000000r 2               SC_DATA             := $9000             ; R/W — data register
 000000r 2               SC_STATUS           := $9001             ; Read — status register
@@ -325,7 +325,7 @@ Current file: BitRally.asm
 000000r 2               ;   reason for their names to be in this file.
 000000r 2               ;
 000000r 2               ;   The 16x2 LCD is real, but it belongs to the KC Monitor, which drives it
-000000r 2               ;   through the PIA at $C000.  This series never writes to it.
+000000r 2               ;   through the PIA at $C000.  Programs here never write to it.
 000000r 2               
 000000r 2               
 000000r 2               ; =============================================================================

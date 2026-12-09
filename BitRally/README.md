@@ -126,9 +126,8 @@ frame of dwell at each end; both change the feel a lot.
 
 **Two open questions**, both cheap to change:
 
-- The countdown is written here as a symmetric converge, `$81` `$42` `$24` `$18`. The
-  series plan says "`$81`, `$62`, …", which isn't symmetric — if `$62` was deliberate,
-  the table in `BitRally.asm` is the only thing that needs editing.
+- The countdown is a symmetric converge, `$81` `$42` `$24` `$18`. Another pattern needs
+  only the table in `BitRally.asm` edited.
 - With no miss penalty, mashing both keys is a viable strategy. Draining the buffer
   each frame at least forces the press to land inside the zone's own frame, but if you
   want it properly punished, the usual fix is a short lockout: a press outside your
@@ -152,12 +151,9 @@ top of [BitRally.asm](BitRally.asm):
 
     make        # assemble
     make view   # hexdump
-    make run    # launch the emulator
+    make run    # launch the emulator, with the LED latch on its breadboards
     make woz    # Wozmon-loadable format
     make clean
 
 On hardware, key `$0800` on the pad and press `▲`, which calls the program as a
 subroutine — so `RTS` returns you to the KC Monitor.
-
-Once the game is driving the LEDs, add `--accessory led-latch` to the `run` target in
-the [Makefile](Makefile) so the emulator shows them.

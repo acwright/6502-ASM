@@ -133,7 +133,7 @@ lives.
 | `BankedDemo` | AC6502 (ACE), TMS9918A, BIOS 1.x | `6502.inc` | `6502-512K.cfg` | `BankedDemo-512K.crt` Flash Cart |
 | `BankedDemo` (`VDP=1`) | ACE with 6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502-512K.cfg` | `BankedDemo-VDP-512K.crt` Flash Cart |
 | `VdpTiles` | ACE with 6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502.cfg` | `VdpTiles.prg` loaded at `$0800` |
-| `BitRally`, `Countdown` | AC6502 KIM | `6502-KIM.inc` | `6502-KIM.cfg` | `.bin` loaded at `$0800` |
+| The KIM programs (below) | AC6502 KIM | `6502-KIM.inc` | `6502-KIM.cfg` | `.bin` loaded at `$0800` |
 
 ### The includes
 
@@ -256,6 +256,38 @@ is the explanation.
 
 `make FLASH=...` needs 6502-EMULATOR 3.4.0 or later to run: an older emulator
 drops a cartridge that is not 32,768 bytes without a word, and boots to BASIC.
+
+## The KIM programs
+
+Seventeen small programs for the [AC6502 KIM](https://github.com/acwright/6502-KIM),
+most of them on its eight LEDs. They are listed in the order they build on each other:
+each one's comments name the earlier program that shows the idea it reuses. Every one
+loads at `$0800`, starts from the keypad (`$0800` then `▲`) and returns to the KC
+Monitor, or runs until `ESC`.
+
+| Program | What it shows |
+|---|---|
+| [AllOn](AllOn/README.md) | Six bytes that light the row, small enough to key in by hand |
+| [ByteTable](ByteTable/README.md) | A table of bytes, and a label as the name of an address |
+| [FiveWays](FiveWays/README.md) | One write in five addressing modes, compared in the `.lst` |
+| [Threshold](Threshold/README.md) | Compare and branch on a byte you key in |
+| [KittScanner](KittScanner/README.md) | A sweep timed by a nested loop counted by hand |
+| [Refactor](Refactor/README.md) | The same sweep, with a subroutine |
+| [BinaryCounter](BinaryCounter/README.md) | Counting with the carry |
+| [BinaryCounter16](BinaryCounter16/README.md) | The carry carried into a second byte |
+| [BitToggle](BitToggle/README.md) | `EOR` turning lamps on and off |
+| [Shadow](Shadow/README.md) | A copy in RAM for a latch that can't be read back |
+| [HelloKim](HelloKim/README.md) | Calling the ROM: text and a timed delay over serial |
+| [InterruptBlink](InterruptBlink/README.md) | An interrupt doing the work while the main loop idles |
+| [Metronome](Metronome/README.md) | A delay counted to the exact cycle |
+| [Dice](Dice/README.md) | A shift register for randomness, and reading the keypad |
+| [KillTheBit](KillTheBit/README.md) | A whole game in 75 bytes |
+| [Countdown](Countdown/README.md) | An LED countdown |
+| [BitRally](BitRally/README.md) | A two-player *Kill the Bit* |
+
+The KIM's own bench test runs them all: `node Tests/kimctl.mjs programs` in
+[6502-KIM](https://github.com/acwright/6502-KIM) builds every program here that uses
+`6502-KIM.cfg`, loads it over serial and runs it, on the machine or on the KIMULATOR.
 
 ## Contributing
 

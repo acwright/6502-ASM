@@ -13,7 +13,7 @@ view:
 	hexdump -C $(TARGET).bin
 
 run:
-	6502-kim run --bin $(LOAD)=$(TARGET).bin
+	6502-kim run --breadboard led-latch --bin $(LOAD)=$(TARGET).bin
 
 woz:
 	bin2woz -a $(LOAD) $(TARGET).bin > $(TARGET).woz

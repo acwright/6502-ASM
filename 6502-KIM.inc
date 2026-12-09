@@ -299,7 +299,7 @@ LEDS                := $9400             ; Write-only — eight LEDs
 
 ; --- Serial Card (io5, $9000-$9003, optional) ---
 ;   R6551AP ACIA.  Use Chrout and PrintStr rather than these; they are here
-;   for the episode that looks underneath.
+;   for a program that drives the ACIA itself.
 
 SC_DATA             := $9000             ; R/W — data register
 SC_STATUS           := $9001             ; Read — status register
@@ -318,7 +318,7 @@ SC_STATUS_RDRF      = %00001000          ; Receiver full — a byte is waiting
 ;   reason for their names to be in this file.
 ;
 ;   The 16x2 LCD is real, but it belongs to the KC Monitor, which drives it
-;   through the PIA at $C000.  This series never writes to it.
+;   through the PIA at $C000.  Programs here never write to it.
 
 
 ; =============================================================================
