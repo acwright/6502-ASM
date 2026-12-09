@@ -320,9 +320,10 @@ A program here is a directory: the top-level Makefile picks up anything with a
    how to build and run it. A few lines is enough — [HelloWorld](HelloWorld/README.md)
    is the short shape and [BankedDemo](BankedDemo/README.md) the long one.
 6. **Commit what the source builds, not the disk image.** The `.prg`, `.bin` or
-   32 KB `.crt` and its `.lst` are committed so a reader can see what comes out
-   without assembling anything. `.img`, `.map` and the larger Flash Cart images
-   are in `.gitignore`; `make cf` and `make all-flash` rebuild them.
+   `.crt` and its `.lst` are committed so a reader can see what comes out
+   without assembling anything: for a cartridge, the 32 KB `.crt` and every
+   Flash Cart size `make all-flash` builds, with and without `VDP=1`. `.img`
+   and `.map` are in `.gitignore`; `make cf` rebuilds the disk image.
 
 Then open a pull request. If the program turned into something with a life of
 its own while you were writing it, give it a repository of its own instead and
