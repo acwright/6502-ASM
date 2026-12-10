@@ -47,7 +47,7 @@ endif
 
 RUNFLAGS += $(if $(ROM),--rom $(ROM))
 
-.PHONY: all build all-flash gallery check-gallery view run eeprom flash clean
+.PHONY: all build all-flash gallery check-gallery label view run eeprom flash clean
 
 all: build
 
@@ -67,6 +67,10 @@ gallery:
 
 check-gallery:
 	node tools/make-gallery.mjs --check
+
+# The cartridge label, drawn from the eight pictures in BankedDemo-128K.crt.
+label:
+	python3 labels/label.py
 
 view:
 	hexdump -C $(OUT).crt

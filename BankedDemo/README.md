@@ -137,6 +137,20 @@ a circle crosses 487 of the 768 cells differently and the pattern table cannot
 hold them all. The generator prints the distinct-cell count for each picture,
 and folds anything over 256 into its nearest neighbour rather than failing.
 
+The label
+---------
+
+`labels/BankedDemo-label.svg` is the cartridge's label, for the AC6502 Cart
+Shell: 76.2 × 38.1 mm, with the bank pictures read out of
+`BankedDemo-128K.crt`, so it shows the cart's own bytes. `labels/` also has it
+as a PNG and as a PDF on US Letter with cut marks: print that at 100% and check
+its 50 mm bar.
+
+    make label
+
+**What it needs:** TMS or VDP. Uses JOY or KEY, and SER, if they're fitted.
+Those are the symbols in the label's strip.
+
 Both cards
 ----------
 
