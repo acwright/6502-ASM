@@ -68,7 +68,7 @@ run:
 eeprom:
 	@if [ -n "$(FLASH)" ]; then \
 	  echo "make eeprom writes a 28C256, which holds 32K — a $(FLASH) image does not fit." >&2; \
-	  echo "A Flash Cart is burnt through the Flash Helper: make flash FLASH=$(FLASH)" >&2; \
+	  echo "A Flash Cart is burned through the Flash Helper: make flash FLASH=$(FLASH)" >&2; \
 	  exit 1; \
 	fi
 	minipro -p AT28C256 -w $(OUT).crt
@@ -79,7 +79,7 @@ eeprom:
 flash:
 	@if [ -z "$(FLASH)" ]; then \
 	  echo "make flash needs a cart target, as in: make flash FLASH=512K" >&2; \
-	  echo "The 32K ROM cart is burnt with make eeprom." >&2; \
+	  echo "The 32K ROM cart is burned with make eeprom." >&2; \
 	  exit 1; \
 	fi
 	6502-flash program $(OUT).crt
