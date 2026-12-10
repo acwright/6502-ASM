@@ -1,7 +1,7 @@
 Refactor
 ========
 
-KittScanner again, for the [AC6502 KIM](https://github.com/acwright/6502-KIM), with "show one frame" moved into a subroutine
+KittScanner again, for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM), with "show one frame" moved into a subroutine
 called with `JSR`: the same sweep, read as three steps instead of one long block. It runs until you press `ESC`.
 
 A raw binary. Loads at `$0800`; the first byte of the file is the entry point — no

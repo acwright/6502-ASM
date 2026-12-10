@@ -1,7 +1,7 @@
 Dice
 ====
 
-Press a key to roll: the [AC6502 KIM](https://github.com/acwright/6502-KIM)'s LEDs boil while a shift register runs, then settle
+Press a key to roll: the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM)'s LEDs boil while a shift register runs, then settle
 on one to six lamps. It reads the keypad through the KC Monitor's mailbox, not
 `Chrin`. Press `◄` to stop.
 

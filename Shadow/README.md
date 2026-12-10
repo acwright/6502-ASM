@@ -1,7 +1,7 @@
 Shadow
 ======
 
-A bar that grows one LED at a time on the [AC6502 KIM](https://github.com/acwright/6502-KIM). The LED latch can't be read back,
+A bar that grows one LED at a time on the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM). The LED latch can't be read back,
 so the program keeps a shadow copy of the row in zero page and writes the latch from
 it. It returns with the row lit.
 

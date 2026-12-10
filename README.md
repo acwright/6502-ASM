@@ -1,7 +1,7 @@
 6502-ASM
 ========
 
-Assembly code for the [AC6502](https://github.com/acwright/6502-ACE) family of computer systems.
+Assembly code for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
 > 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
 > Several of these programs are walked through line by line in [Worked projects](https://acwright.github.io/6502-DOCS/assembly/projects).
 
@@ -18,17 +18,17 @@ directory next to a twenty-line demo.
 
 The same idea in the other two languages:
 
-- [6502-BAS](https://github.com/acwright/6502-BAS) — BASIC listings
-- [6502-C](https://github.com/acwright/6502-C) — C programs, built with cc65
+- [6502-BAS](https://github.com/AC6502/AC6502-BAS) — BASIC listings
+- [6502-C](https://github.com/AC6502/AC6502-C) — C programs, built with cc65
 
 And three templates to start a new program from, so that nothing has to begin
 in an empty directory:
 
 | Template | What it makes |
 |---|---|
-| [6502-PRG](https://github.com/acwright/6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
-| [6502-CRT](https://github.com/acwright/6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
-| [6502-BIN](https://github.com/acwright/6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
+| [6502-PRG](https://github.com/AC6502/AC6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
+| [6502-CRT](https://github.com/AC6502/AC6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
+| [6502-BIN](https://github.com/AC6502/AC6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
 
 ## Building Programs
 
@@ -81,7 +81,7 @@ npm install -g cffs-image-tool
 
 The `cffs` tool is used to create CompactFlash disk images and add files to them. It's required for the `make cf` target.
 
-For more information, see the [cffs project](https://github.com/acwright/cffs).
+For more information, see the [cffs project](https://github.com/AC6502/AC6502-CFFS).
 
 #### 6502 CLI
 
@@ -142,7 +142,7 @@ Kernal jump table, BASIC, the Monitor, video, sound, storage, the RTC and the
 VIA. It follows the 1.x line, at **BIOS 1.8** now, and changes only for a 1.x fix.
 
 `6502-VDP.inc` describes an ACE whose video card is a
-[6502-PICOVDP](https://github.com/acwright/6502-PICOVDP), running BIOS 2.x.
+[6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP), running BIOS 2.x.
 It stands alone rather than layering on `6502.inc`, and follows its section
 order, so `diff 6502.inc 6502-VDP.inc` shows what 2.x changed:
 
@@ -218,7 +218,7 @@ configs: program RAM and the cartridge window are the same on 2.x.
 `$C000-$FFF9`, emitted as a 32K image spanning `$8000-$FFFF` so it can be
 burned straight to a 28C256. A cartridge starts at the RESET vector with
 nothing initialized and nothing to return to, so it calls `KernalInit` itself
-and never exits. See [6502-CRT](https://github.com/acwright/6502-CRT) for the
+and never exits. See [6502-CRT](https://github.com/AC6502/AC6502-CRT) for the
 fully commented template.
 
 A `.crt` is a byte-exact image of the chip on a cart — 32 KB for a ROM cart,
@@ -259,7 +259,7 @@ drops a cartridge that is not 32,768 bytes without a word, and boots to BASIC.
 
 ## The KIM programs
 
-Seventeen small programs for the [AC6502 KIM](https://github.com/acwright/6502-KIM),
+Seventeen small programs for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM),
 most of them on its eight LEDs. They are listed in the order they build on each other:
 each one's comments name the earlier program that shows the idea it reuses. Every one
 loads at `$0800`, starts from the keypad (`$0800` then `▲`) and returns to the KC
@@ -286,7 +286,7 @@ Monitor, or runs until `ESC`.
 | [BitRally](BitRally/README.md) | A two-player *Kill the Bit* |
 
 The KIM's own bench test runs them all: `node Tests/kimctl.mjs programs` in
-[6502-KIM](https://github.com/acwright/6502-KIM) builds every program here that uses
+[6502-KIM](https://github.com/AC6502/AC6502-KIM) builds every program here that uses
 `6502-KIM.cfg`, loads it over serial and runs it, on the machine or on the KIMULATOR.
 
 ## Contributing
@@ -294,9 +294,9 @@ The KIM's own bench test runs them all: `node Tests/kimctl.mjs programs` in
 A program here is a directory: the top-level Makefile picks up anything with a
 `Makefile` in it, so adding one is the whole of the mechanism.
 
-1. **Start from a template.** Take [6502-PRG](https://github.com/acwright/6502-PRG),
-   [6502-CRT](https://github.com/acwright/6502-CRT) or
-   [6502-BIN](https://github.com/acwright/6502-BIN) depending on what you are
+1. **Start from a template.** Take [6502-PRG](https://github.com/AC6502/AC6502-PRG),
+   [6502-CRT](https://github.com/AC6502/AC6502-CRT) or
+   [6502-BIN](https://github.com/AC6502/AC6502-BIN) depending on what you are
    building, and copy its source and Makefile into a new directory here. Name
    the directory after the program in CamelCase — `HelloWorld`, `BankedDemo` —
    and give the source and the files it builds the same name.
@@ -332,15 +332,15 @@ on the documentation site.
 
 ## Related
 
-- [6502-ACE](https://github.com/acwright/6502-ACE) — the hardware, and the index of the whole family
-- [6502-BIOS](https://github.com/acwright/6502-BIOS) — the firmware behind `6502.inc` (1.x) and `6502-VDP.inc` (2.x)
-- [6502-PICOVDP](https://github.com/acwright/6502-PICOVDP) — the video card behind `6502-VDP.inc`, and the `SPEC.md` its `VC_*` names come from
+- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.inc` (1.x) and `6502-VDP.inc` (2.x)
+- [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.inc`, and the `SPEC.md` its `VC_*` names come from
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run these programs without hardware
-- [6502-PRG](https://github.com/acwright/6502-PRG) — template for starting a new program in RAM
-- [6502-CRT](https://github.com/acwright/6502-CRT) — template for starting a new cartridge
-- [6502-BIN](https://github.com/acwright/6502-BIN) — template for starting a new raw binary
-- [6502-BAS](https://github.com/acwright/6502-BAS) — the same kind of collection for BASIC listings
-- [6502-C](https://github.com/acwright/6502-C) — the same kind of collection for C, built with cc65
+- [6502-PRG](https://github.com/AC6502/AC6502-PRG) — template for starting a new program in RAM
+- [6502-CRT](https://github.com/AC6502/AC6502-CRT) — template for starting a new cartridge
+- [6502-BIN](https://github.com/AC6502/AC6502-BIN) — template for starting a new raw binary
+- [6502-BAS](https://github.com/AC6502/AC6502-BAS) — the same kind of collection for BASIC listings
+- [6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the assembly guide these programs illustrate
 
 ## License

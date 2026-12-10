@@ -1,7 +1,7 @@
 Kill the Bit
 ============
 
-*Kill the Bit* in 75 bytes, for the [AC6502 KIM](https://github.com/acwright/6502-KIM). A bit sweeps across the LEDs: press `◄`
+*Kill the Bit* in 75 bytes, for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM). A bit sweeps across the LEDs: press `◄`
 as it reaches LED 7 to kill it, and at any other moment you add one. The game is won
 when the row is dark. BitRally is the bigger two-player version.
 

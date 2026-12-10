@@ -1,7 +1,7 @@
 Countdown
 =========
 
-An LED countdown for the [AC6502 KIM](https://github.com/acwright/6502-KIM).
+An LED countdown for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM).
 
 A raw binary. Loads at `$0800`; the first byte of the file is the entry point — no
 BASIC startup stub.

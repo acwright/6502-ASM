@@ -1,7 +1,7 @@
 Byte Table
 ==========
 
-A Larson-scanner sweep stored as a table of bytes, for the [AC6502 KIM](https://github.com/acwright/6502-KIM). It shows the
+A Larson-scanner sweep stored as a table of bytes, for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM). It shows the
 table's first frame on the LEDs: a label names the address of a table, and a plain
 absolute load reads it. KittScanner walks the same table with indexed addressing.
 

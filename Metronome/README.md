@@ -1,7 +1,7 @@
 Metronome
 =========
 
-Flips the [AC6502 KIM](https://github.com/acwright/6502-KIM)'s whole row every 500,000 cycles exactly: 120 beats a minute at
+Flips the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM)'s whole row every 500,000 cycles exactly: 120 beats a minute at
 1 MHz, from a three-level delay whose constants are worked out in the comments. It runs until you press `ESC`.
 
 A raw binary. Loads at `$0800`; the first byte of the file is the entry point — no

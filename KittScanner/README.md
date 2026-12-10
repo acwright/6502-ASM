@@ -1,7 +1,7 @@
 KITT Scanner
 ============
 
-One lit LED sweeping back and forth across the [AC6502 KIM](https://github.com/acwright/6502-KIM)'s row, timed by a nested
+One lit LED sweeping back and forth across the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM)'s row, timed by a nested
 loop counted by hand, since nothing on the machine ticks. It runs until you press `ESC`.
 
 A raw binary. Loads at `$0800`; the first byte of the file is the entry point — no

@@ -1,7 +1,7 @@
 Five Ways
 =========
 
-One write, five encodings, for the [AC6502 KIM](https://github.com/acwright/6502-KIM): five instructions each put `$FF` on the
+One write, five encodings, for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM): five instructions each put `$FF` on the
 LEDs at `$9400`, each with a different addressing mode. Read `FiveWays.lst` beside the
 source to compare each mode's bytes and cycles.
 

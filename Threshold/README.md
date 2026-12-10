@@ -1,7 +1,7 @@
 Threshold
 =========
 
-Compare and branch on the [AC6502 KIM](https://github.com/acwright/6502-KIM). Key a byte into `$3A` with the monitor before you
+Compare and branch on the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM). Key a byte into `$3A` with the monitor before you
 run it, and the LEDs show which side of a threshold it falls on. Change the byte and
 run it again.
 

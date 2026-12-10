@@ -1,7 +1,7 @@
 Binary Counter, 16-bit
 ======================
 
-BinaryCounter extended to two bytes, for the [AC6502 KIM](https://github.com/acwright/6502-KIM): the carry out of the low byte's
+BinaryCounter extended to two bytes, for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM): the carry out of the low byte's
 add is what moves the high byte. It runs until you press `ESC`.
 
 A raw binary. Loads at `$0800`; the first byte of the file is the entry point — no

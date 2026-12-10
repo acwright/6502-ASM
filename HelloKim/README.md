@@ -1,7 +1,7 @@
 Hello, KIM
 ==========
 
-Says hello over serial from the [AC6502 KIM](https://github.com/acwright/6502-KIM), then prints the BIOS version, through the
+Says hello over serial from the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM), then prints the BIOS version, through the
 Kernal's jump table, with dots timed by the ROM's own delay routine. It needs the
 Serial Card and a terminal at 19200 8-N-1: watch the terminal, not the LEDs.
 

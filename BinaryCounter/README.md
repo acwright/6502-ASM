@@ -1,7 +1,7 @@
 Binary Counter
 ==============
 
-Counts `$00` to `$FF` on the [AC6502 KIM](https://github.com/acwright/6502-KIM)'s LEDs with `CLC`/`ADC #1`, so you can watch the
+Counts `$00` to `$FF` on the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM)'s LEDs with `CLC`/`ADC #1`, so you can watch the
 carry fall out of the top of the byte as the row rolls over. It runs until you press `ESC`.
 
 A raw binary. Loads at `$0800`; the first byte of the file is the entry point — no

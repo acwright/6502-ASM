@@ -1,7 +1,7 @@
 Bit Rally
 =========
 
-A two-ended *Kill the Bit* for the [AC6502 KIM](https://github.com/acwright/6502-KIM):
+A two-ended *Kill the Bit* for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM):
 eight LEDs, two players, one bit, and the two arrow keys on the pad.
 
 A raw binary. Loads at `$0800`; the first byte of the file is the entry point — no

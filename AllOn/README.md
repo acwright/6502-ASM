@@ -1,7 +1,7 @@
 All On
 ======
 
-Lights all eight LEDs on the [AC6502 KIM](https://github.com/acwright/6502-KIM), in six bytes. It assembles to exactly
+Lights all eight LEDs on the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM), in six bytes. It assembles to exactly
 `A9 FF 8D 00 94 60`, short enough to assemble by hand and key in on the pad, and
 `make view` shows that the assembler agrees.
 

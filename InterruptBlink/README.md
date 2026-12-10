@@ -2,7 +2,7 @@ Interrupt Blink
 ===============
 
 The main loop does nothing; the keypad's interrupt moves the light. For the
-[AC6502 KIM](https://github.com/acwright/6502-KIM): press any key eight times and watch the light walk along the row.
+[AC6502 KIM](https://github.com/AC6502/AC6502-KIM): press any key eight times and watch the light walk along the row.
 
 A raw binary. Loads at `$0800`; the first byte of the file is the entry point — no
 BASIC startup stub.
