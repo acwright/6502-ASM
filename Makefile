@@ -21,7 +21,7 @@ clean:
 		fi; \
 	done
 
-# The four banked linker configs are copies of 6502-CRT's generated ones, and
+# The four banked linker configs are copies of AC6502-CRT's generated ones, and
 # 6502.inc / 6502-VDP.inc are copies kept in step by hand. A stale config links
 # and boots and reads the wrong bank, so check rather than hope.
 check-copies:

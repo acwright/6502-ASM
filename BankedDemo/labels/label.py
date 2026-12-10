@@ -7,9 +7,9 @@ The pictures aren't drawn here: each is read out of its bank in BankedDemo-128K.
 (pattern, colour and name tables at $C000, $C800 and $C820, as Gallery.inc lays them
 out) and painted in the TMS9918A's colours, so the label shows the cart's own bytes.
 
-The size and the strip are the 6502-VCS Cart Shell's label template: 76.2 x 38.1 mm,
+The size and the strip are the AC6502-VCS Cart Shell's label template: 76.2 x 38.1 mm,
 corners R3, 1.5 mm of bleed, words 2 mm inside the cut. The symbols in art/ are copied
-from 6502-VCS, CAD/Parts/Cart Shell/Symbols, and the circle is the boards' own logo.
+from AC6502-VCS, CAD/Parts/Cart Shell/Symbols, and the circle is the boards' own logo.
 
 Outputs, beside this file: BankedDemo-label.svg with its bleed, BankedDemo-label.png as
 cut, and BankedDemo-label.pdf on US Letter with cut marks. Print that at 100% and check

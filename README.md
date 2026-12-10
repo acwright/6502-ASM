@@ -1,4 +1,4 @@
-6502-ASM
+AC6502-ASM
 ========
 
 Assembly code for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
@@ -18,17 +18,17 @@ directory next to a twenty-line demo.
 
 The same idea in the other two languages:
 
-- [6502-BAS](https://github.com/AC6502/AC6502-BAS) — BASIC listings
-- [6502-C](https://github.com/AC6502/AC6502-C) — C programs, built with cc65
+- [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — BASIC listings
+- [AC6502-C](https://github.com/AC6502/AC6502-C) — C programs, built with cc65
 
 And three templates to start a new program from, so that nothing has to begin
 in an empty directory:
 
 | Template | What it makes |
 |---|---|
-| [6502-PRG](https://github.com/AC6502/AC6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
-| [6502-CRT](https://github.com/AC6502/AC6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
-| [6502-BIN](https://github.com/AC6502/AC6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
+| [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
+| [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
+| [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
 
 ## Building Programs
 
@@ -158,8 +158,8 @@ defines are copied from the BIOS's `BIOS.inc`. `tools/check-include.py`
 checks the file against a build of a BIOS tag and the SPEC's tables.
 
 Both ACE includes are kept identical across the repositories that ship a copy
-(6502-CRT, 6502-PRG, 6502-BIN and 6502-C). `make check-copies` compares this
-repository's against 6502-CRT's and fails if they have drifted apart.
+(AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C). `make check-copies` compares this
+repository's against AC6502-CRT's and fails if they have drifted apart.
 
 `6502-KIM.inc` describes the KIM, which is not a stock ACE. The Keypad Card
 overlays `$C000-$FFFF` and is decoded before ROM, so the machine boots into a
@@ -218,7 +218,7 @@ configs: program RAM and the cartridge window are the same on 2.x.
 `$C000-$FFF9`, emitted as a 32K image spanning `$8000-$FFFF` so it can be
 burned straight to a 28C256. A cartridge starts at the RESET vector with
 nothing initialized and nothing to return to, so it calls `KernalInit` itself
-and never exits. See [6502-CRT](https://github.com/AC6502/AC6502-CRT) for the
+and never exits. See [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) for the
 fully commented template.
 
 A `.crt` is a byte-exact image of the chip on a cart — 32 KB for a ROM cart,
@@ -247,7 +247,7 @@ With `VDP=1` the `-VDP` comes first: `make VDP=1 FLASH=512K` is
 is what the machine reads** — everything that loads a `.crt` picks the mapper
 from the byte count and only warns when the name disagrees.
 
-The four configs are copies of 6502-CRT's, which generates them, and
+The four configs are copies of AC6502-CRT's, which generates them, and
 `make check-copies` fails on a stale one. The segment name in them is the
 value you write to the bank register: `.segment "BANK07"` is reached with
 `lda #$07`. `BankedDemo` is the worked example, and the 6502-DOCS chapter
@@ -286,7 +286,7 @@ Monitor, or runs until `ESC`.
 | [BitRally](BitRally/README.md) | A two-player *Kill the Bit* |
 
 The KIM's own bench test runs them all: `node Tests/kimctl.mjs programs` in
-[6502-KIM](https://github.com/AC6502/AC6502-KIM) builds every program here that uses
+[AC6502-KIM](https://github.com/AC6502/AC6502-KIM) builds every program here that uses
 `6502-KIM.cfg`, loads it over serial and runs it, on the machine or on the KIMULATOR.
 
 ## Contributing
@@ -294,9 +294,9 @@ The KIM's own bench test runs them all: `node Tests/kimctl.mjs programs` in
 A program here is a directory: the top-level Makefile picks up anything with a
 `Makefile` in it, so adding one is the whole of the mechanism.
 
-1. **Start from a template.** Take [6502-PRG](https://github.com/AC6502/AC6502-PRG),
-   [6502-CRT](https://github.com/AC6502/AC6502-CRT) or
-   [6502-BIN](https://github.com/AC6502/AC6502-BIN) depending on what you are
+1. **Start from a template.** Take [AC6502-PRG](https://github.com/AC6502/AC6502-PRG),
+   [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) or
+   [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) depending on what you are
    building, and copy its source and Makefile into a new directory here. Name
    the directory after the program in CamelCase — `HelloWorld`, `BankedDemo` —
    and give the source and the files it builds the same name.
@@ -332,15 +332,15 @@ on the documentation site.
 
 ## Related
 
-- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
-- [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.inc` (1.x) and `6502-VDP.inc` (2.x)
+- [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.inc` (1.x) and `6502-VDP.inc` (2.x)
 - [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.inc`, and the `SPEC.md` its `VC_*` names come from
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run these programs without hardware
-- [6502-PRG](https://github.com/AC6502/AC6502-PRG) — template for starting a new program in RAM
-- [6502-CRT](https://github.com/AC6502/AC6502-CRT) — template for starting a new cartridge
-- [6502-BIN](https://github.com/AC6502/AC6502-BIN) — template for starting a new raw binary
-- [6502-BAS](https://github.com/AC6502/AC6502-BAS) — the same kind of collection for BASIC listings
-- [6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
+- [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) — template for starting a new program in RAM
+- [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — template for starting a new cartridge
+- [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — template for starting a new raw binary
+- [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — the same kind of collection for BASIC listings
+- [AC6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the assembly guide these programs illustrate
 
 ## License

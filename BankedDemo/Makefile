@@ -89,7 +89,7 @@ eeprom:
 
 # Burn a Flash Cart through the Flash Helper. `6502-flash program` reads the
 # .crt and nothing else — there is no flag that folds a .sav into what it
-# writes, by design (6502-VCS PLAN.md §4).
+# writes, by design (AC6502-VCS PLAN.md §4).
 flash:
 	6502-flash program $(OUT).crt
 

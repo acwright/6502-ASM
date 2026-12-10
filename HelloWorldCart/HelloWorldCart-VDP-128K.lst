@@ -1442,7 +1442,7 @@ Current file: HelloWorldCart.asm
 000000r 1               ;
 000000r 1               ; The banked window at $C000-$DFFF is simply unused, and the image is mostly
 000000r 1               ; $FF. See BankedDemo for a cartridge that is banked because it has to be, and
-000000r 1               ; 6502-CRT's Cart.asm for the fully commented template.
+000000r 1               ; AC6502-CRT's Cart.asm for the fully commented template.
 000000r 1               .ifdef FLASH
 000000r 1               .segment "FIXED"
 000000r 1               .else
@@ -1470,7 +1470,7 @@ Current file: HelloWorldCart.asm
 000000r 1               ;   underneath the cartridge window, so the whole jump table is available.
 000000r 1               ;
 000000r 1               ;   Built with 6502-16K.cfg, or with 6502-128K/256K/512K/1M.cfg under FLASH=.
-000000r 1               ;   See 6502-CRT for the fully commented template.
+000000r 1               ;   See AC6502-CRT for the fully commented template.
 000000r 1               ; =============================================================================
 000000r 1               
 000000r 1               CartReset:

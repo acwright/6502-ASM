@@ -17,11 +17,11 @@ endif
 
 # FLASH=128K|256K|512K|1M builds a banked Flash Cart image instead of a 32K ROM
 # cart: a byte-exact SST39SF0x0 image, switchable 8 KB banks at $C000-$DFFF and
-# a fixed bank at $E000-$FFFF. The naming is 6502-VCS PLAN.md §1 — -VDP first,
+# a fixed bank at $E000-$FFFF. The naming is AC6502-VCS PLAN.md §1 — -VDP first,
 # then the target — so `make VDP=1 FLASH=1M` is HelloWorldCart-VDP-1M.crt,
 # never HelloWorldCart-1M-VDP.crt.
 #
-# The config name is the one asymmetry with 6502-CRT: the fixed config is
+# The config name is the one asymmetry with AC6502-CRT: the fixed config is
 # 6502-16K here and 6502 there. Every project in this tree names 6502-16K, so
 # it keeps its name.
 FLASH_TARGETS = 128K 256K 512K 1M
@@ -75,7 +75,7 @@ eeprom:
 
 # Burn a Flash Cart through the Flash Helper. `6502-flash program` reads the
 # .crt and nothing else — there is no flag that folds a .sav into what it
-# writes, by design (6502-VCS PLAN.md §4).
+# writes, by design (AC6502-VCS PLAN.md §4).
 flash:
 	@if [ -z "$(FLASH)" ]; then \
 	  echo "make flash needs a cart target, as in: make flash FLASH=512K" >&2; \

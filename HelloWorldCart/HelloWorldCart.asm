@@ -18,7 +18,7 @@
 ;
 ; The banked window at $C000-$DFFF is simply unused, and the image is mostly
 ; $FF. See BankedDemo for a cartridge that is banked because it has to be, and
-; 6502-CRT's Cart.asm for the fully commented template.
+; AC6502-CRT's Cart.asm for the fully commented template.
 .ifdef FLASH
 .segment "FIXED"
 .else
@@ -46,7 +46,7 @@
 ;   underneath the cartridge window, so the whole jump table is available.
 ;
 ;   Built with 6502-16K.cfg, or with 6502-128K/256K/512K/1M.cfg under FLASH=.
-;   See 6502-CRT for the fully commented template.
+;   See AC6502-CRT for the fully commented template.
 ; =============================================================================
 
 CartReset:

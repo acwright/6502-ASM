@@ -48,7 +48,7 @@
 ;   SetBank, and the rule that you call it from FIXED and never from inside a
 ;   bank. The zero-page shadow, and why it is written before the register. The
 ;   fact that a VDP upload out of the window is an ordinary `lda (ptr),y` and
-;   nothing else. 6502-CRT's Cart.asm is the fully commented template; the
+;   nothing else. AC6502-CRT's Cart.asm is the fully commented template; the
 ;   6502-DOCS chapter *Bigger cartridges* is the explanation.
 ;
 ;   NEEDS 6502-EMULATOR 3.4.0 OR LATER. On 3.3.0 the cartridge is dropped
