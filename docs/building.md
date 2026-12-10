@@ -171,9 +171,8 @@ A program written only for the PICOVDP, like `VdpTiles`, includes
 - The mistake worth avoiding is the KIM one again: `6502-VDP.inc` in a
   program meant for a TMS9918A machine compiles, links and fails at run time.
 
-`make VDP=1 run` passes the emulator `--vdp picovdp`. Until the emulator
-bundles BIOS 2.0 for that card, add `ROM=path/to/BIOS.bin` to boot a 2.0
-image.
+`make VDP=1 run` passes the emulator `--vdp picovdp`, which boots the BIOS 2.x the emulator bundles for that
+card. `ROM=path/to/BIOS.bin` boots another ROM image instead.
 
 ### The configs
 

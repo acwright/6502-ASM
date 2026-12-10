@@ -143,7 +143,7 @@ Current file: HelloWorldCart.asm
 000000r 2               ;   left disabled so the cart can set up its own handlers first.  BRK_PTR
 000000r 2               ;   points at the Kernal's BRK report, which warm-starts BASIC at $C000; a
 000000r 2               ;   cartridge must point it at its own handler.  See usage patterns in the
-000000r 2               ;   BIOS README.
+000000r 2               ;   BIOS's docs/KERNAL.md.
 000000r 2               ;
 000000r 2               ;   IO_MODE
 000000r 2               ;   -------
