@@ -174,8 +174,8 @@ ZONE_RIGHT = %00000001          ; $01 — LED 0, killed with ►
 ; =============================================================================
 
 DIR_MASK  = %00001000           ; Counter bit 3 -> starting direction
-DIR_LEFT  = %00000000           ; Travelling toward LED 7 — ASL
-DIR_RIGHT = %00001000           ; Travelling toward LED 0 — LSR
+DIR_LEFT  = %00000000           ; Traveling toward LED 7 — ASL
+DIR_RIGHT = %00001000           ; Traveling toward LED 0 — LSR
 
 ; =============================================================================
 ;   Starting position

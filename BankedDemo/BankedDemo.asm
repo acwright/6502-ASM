@@ -221,7 +221,7 @@ MainLoop:
   lda #'J'                      ;   and KBDisable preserve X)
   sta DIAGSRC
 .endif
-  jsr WaitStickCentre
+  jsr WaitStickCenter
 @Next:
   lda PICTURE
   inc a
@@ -236,7 +236,7 @@ MainLoop:
   lda #'J'
   sta DIAGSRC
 .endif
-  jsr WaitStickCentre
+  jsr WaitStickCenter
 @Prev:
   lda PICTURE
   bne @Down
@@ -320,7 +320,7 @@ ReadStickSettled:
   rts
 
 ; =============================================================================
-;   WaitStickCentre — hold until joystick 1 is released
+;   WaitStickCenter — hold until joystick 1 is released
 ; =============================================================================
 ;   Without this one flick of the stick steps through the whole gallery in a
 ;   couple of frames. The keyboard needs no equivalent: the ring buffer already
@@ -329,15 +329,15 @@ ReadStickSettled:
 ;   taking that as the end of the push is what stepped twice on one push.
 ; =============================================================================
 
-WaitStickCentre:
+WaitStickCenter:
   jsr FrameWait
   jsr ReadJoystick1
   cmp #$FF                      ; every line released?
-  bne WaitStickCentre
+  bne WaitStickCenter
   jsr FrameWait
   jsr ReadJoystick1
   cmp #$FF                      ; and still, a frame later?
-  bne WaitStickCentre
+  bne WaitStickCenter
   rts
 
 ; =============================================================================
@@ -376,10 +376,10 @@ FrameWait:
 ShowPicture:
   jsr SetBank                   ; the picture is now at $C000-$DFFF
 
-  ; The backdrop and the text colour come out of the picture's own colour
+  ; The backdrop and the text color come out of the picture's own color
   ; table — another read straight out of the window.
   lda PIC_COLORS                ; ink << 4 | paper, the same in all 32 bytes
-  ldx #7                        ; R7: text colour and backdrop
+  ldx #7                        ; R7: text color and backdrop
   jsr VdpSetReg
 
   ; Patterns: 2,048 bytes to VRAM $0000
@@ -394,7 +394,7 @@ ShowPicture:
   jsr SetVramWrite
   jsr CopyToVram
 
-  ; Colours: 32 bytes to VRAM $2000
+  ; Colors: 32 bytes to VRAM $2000
   lda #<PIC_COLORS
   ldy #>PIC_COLORS
   jsr SetSource
@@ -439,7 +439,7 @@ SetGraphicsMode:
   lda #(VRAM_NAMES >> 10)       ; R2: name table / $400
   ldx #2
   jsr VdpSetReg
-  lda #(VRAM_COLORS >> 6)       ; R3: colour table / $40
+  lda #(VRAM_COLORS >> 6)       ; R3: color table / $40
   ldx #3
   jsr VdpSetReg
   lda #(VRAM_PATTERNS >> 11)    ; R4: pattern table / $800

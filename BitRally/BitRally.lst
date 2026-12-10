@@ -511,8 +511,8 @@ Current file: BitRally.asm
 000000r 1               ; =============================================================================
 000000r 1               
 000000r 1               DIR_MASK  = %00001000           ; Counter bit 3 -> starting direction
-000000r 1               DIR_LEFT  = %00000000           ; Travelling toward LED 7 — ASL
-000000r 1               DIR_RIGHT = %00001000           ; Travelling toward LED 0 — LSR
+000000r 1               DIR_LEFT  = %00000000           ; Traveling toward LED 7 — ASL
+000000r 1               DIR_RIGHT = %00001000           ; Traveling toward LED 0 — LSR
 000000r 1               
 000000r 1               ; =============================================================================
 000000r 1               ;   Starting position

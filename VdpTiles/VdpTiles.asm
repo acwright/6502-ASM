@@ -67,13 +67,13 @@ PATTERN_TABLE   = $4000                 ; L0PAT  = $08 (× $800)
 TILE_BYTES      = 32                    ; 4bpp: 8 rows of 4 bytes
 TILE_COUNT      = 4
 
-GREY_ROW        = 1                     ; Palette row 1: the grayscale ramp
+GRAY_ROW        = 1                     ; Palette row 1: the grayscale ramp
 FIRST_HUE_ROW   = 2                     ; Rows 2-13: twelve hues (SPEC §11)
 HUE_ROWS        = 12
 
-; Tile 3 draws its diamond in colour 15 of the grayscale row.  That one entry,
+; Tile 3 draws its diamond in color 15 of the grayscale row.  That one entry,
 ; palette index $1F, is the one the main loop cycles.
-CYCLE_ENTRY     = VC_PALETTE + (GREY_ROW * 16 + 15) * 2
+CYCLE_ENTRY     = VC_PALETTE + (GRAY_ROW * 16 + 15) * 2
 
 ; =============================================================================
 ;   Start — Program entry point ($080C)
@@ -184,7 +184,7 @@ Start:
 ; -----------------------------------------------------------------------------
 ;   Fill the attribute table: a sub-palette for every cell
 ; -----------------------------------------------------------------------------
-;   Tile 3 takes the grayscale row, where its diamond is the cycling colour.
+;   Tile 3 takes the grayscale row, where its diamond is the cycling color.
 ;   Every other cell takes a hue row, stepping by one every two cells across
 ;   and every two cells down, so the hues run in diagonal bands.  The flip,
 ;   priority and ninth-bit fields (VC_ATTR_*) stay 0.
@@ -202,7 +202,7 @@ Start:
   tya
   and #$01
   beq @AttrHue
-  lda #GREY_ROW                 ; Tile 3
+  lda #GRAY_ROW                 ; Tile 3
   bra @AttrStore
 @AttrHue:
   txa
@@ -244,7 +244,7 @@ Start:
 
 @Frame:
   jsr WaitVBlank                ; Polls STAT3 for the next vertical blank, so
-                                ;   the scroll and colour change land between
+                                ;   the scroll and color change land between
                                 ;   pictures
 
   inc ScrollX                   ; Graphics mode's map is 256 pixels wide, so
@@ -266,7 +266,7 @@ Start:
   lda FrameCount
   and #$07                      ; Every eighth frame, the next hue
   bne @CheckKey
-  jsr CycleColour
+  jsr CycleColor
 
 @CheckKey:
   jsr Chrin                     ; C = 1 if a key is waiting
@@ -294,13 +294,13 @@ Start:
   rts                           ; Back to BASIC
 
 ; =============================================================================
-;   CycleColour — write the next hue into palette entry CYCLE_ENTRY
+;   CycleColor — write the next hue into palette entry CYCLE_ENTRY
 ; =============================================================================
-;   The PICOVDP watches VRAM writes to the palette window, so the new colour
+;   The PICOVDP watches VRAM writes to the palette window, so the new color
 ;   is on screen from the next line drawn.  No reload, no dirty flag.
 ;   Modifies: A, X
 
-CycleColour:
+CycleColor:
   lda HueIndex
   inc a
   cmp #HUE_ROWS
@@ -398,10 +398,10 @@ Hues:
   .byte $0F, $08                ; Rose
 
 ; Four 4bpp tiles, 32 bytes each: eight rows from the top, two pixels a byte,
-; the high nibble leftmost (SPEC §8).  Each nibble is a colour within the
+; the high nibble leftmost (SPEC §8).  Each nibble is a color within the
 ; cell's sub-palette row.
 Tiles:
-; Tile 0 — a bevelled block: light top and left edges, dark bottom and right
+; Tile 0 — a beveled block: light top and left edges, dark bottom and right
   .byte $DD, $DD, $DD, $DB      ; DDDDDDDB
   .byte $DB, $99, $99, $73      ; DB999973
   .byte $D9, $77, $77, $53      ; D9777753
@@ -431,7 +431,7 @@ Tiles:
   .byte $BB, $66, $BB, $66      ; BB66BB66
   .byte $BB, $66, $BB, $66      ; BB66BB66
 
-; Tile 3 — a diamond in colour 15, the entry the main loop cycles
+; Tile 3 — a diamond in color 15, the entry the main loop cycles
   .byte $33, $33, $33, $33      ; 33333333
   .byte $33, $3F, $F3, $33      ; 333FF333
   .byte $33, $FF, $FF, $33      ; 33FFFF33

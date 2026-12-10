@@ -52,7 +52,7 @@
 ;   Otherwise a console check halts if no video/serial is found, then
 ;   the splash screen and boot menu are displayed.  ENTER launches
 ;   BASIC; ESC enters the Monitor.  A 5-second timeout auto-boots BASIC.
-;   The splash is drawn on whichever console is active — centred on the
+;   The splash is drawn on whichever console is active — centered on the
 ;   40-column screen, or left-aligned as plain text over serial.
 ;
 ;   GRACEFUL DEGRADATION
@@ -63,7 +63,7 @@
 ;   routines that move data report failure in the carry (CompactFlash, and
 ;   the NVRAM save slots).  The raw NVRAM pair RtcReadNVRAM / RtcWriteNVRAM
 ;   is the exception: it does not check, so test HW_RTC before calling it.
-;   The per-routine notes below say which behaviour each one has.
+;   The per-routine notes below say which behavior each one has.
 ;
 ;   CARTRIDGE SUPPORT
 ;   -----------------
@@ -191,7 +191,7 @@ NV_ID               := $0390             ; 1 byte  — Owner ID input for NvWrit
 ; Boot CF probe diagnostics (v1.7): left by the probe for a PEEK after boot.
 CF_PROBE_POLLS      := $0376             ; 2 bytes — Polls (100 cycles each, 0.1 ms at 1 MHz) that found the
                                          ;   CF card not ready.  30,000 = it never came ready; 0 with HW_CF
-                                         ;   clear = the slot was empty (recognised in two reads)
+                                         ;   clear = the slot was empty (recognized in two reads)
 CF_PROBE_STAT       := $0378             ; 1 byte  — The first status byte the probe read: $80 from a busy
                                          ;   card, $8C from an empty slot (open bus)
 

@@ -133,7 +133,7 @@ Current file: VdpTiles.asm
 000000r 2               ;   slot, a TMS9918A, and a PICOVDP without the built-in font all count as
 000000r 2               ;   no card.  The raw NVRAM pair RtcReadNVRAM / RtcWriteNVRAM is the
 000000r 2               ;   exception: it does not check, so test HW_RTC before calling it.
-000000r 2               ;   The per-routine notes below say which behaviour each one has.
+000000r 2               ;   The per-routine notes below say which behavior each one has.
 000000r 2               ;
 000000r 2               ;   CARTRIDGE SUPPORT
 000000r 2               ;   -----------------
@@ -270,7 +270,7 @@ Current file: VdpTiles.asm
 000000r 2               ; Boot CF probe diagnostics (v2.1): left by the probe for a PEEK after boot.
 000000r 2               CF_PROBE_POLLS      := $0376             ; 2 bytes — Polls (100 cycles each, 0.1 ms at 1 MHz) that found the
 000000r 2                                                        ;   CF card not ready.  30,000 = it never came ready; 0 with HW_CF
-000000r 2                                                        ;   clear = the slot was empty (recognised in two reads)
+000000r 2                                                        ;   clear = the slot was empty (recognized in two reads)
 000000r 2               CF_PROBE_STAT       := $0378             ; 1 byte  — The first status byte the probe read: $80 from a busy
 000000r 2                                                        ;   card, $8C from an empty slot (open bus)
 000000r 2               
@@ -415,11 +415,11 @@ Current file: VdpTiles.asm
 000000r 2                                                        ;   Modifies: Flags, A, X, Y
 000000r 2               
 000000r 2               VideoSetColor       := $A027             ; Set the pen for later output, and the border
-000000r 2                                                        ;   In: A = fg<<4 | bg (palette row 0, see Colour Constants)
+000000r 2                                                        ;   In: A = fg<<4 | bg (palette row 0, see Color Constants)
 000000r 2                                                        ;   VID_PEN = A, VID_BORDER = A & $0F, and register 7
 000000r 2                                                        ;   (VC_REG_COLOR) = A: its low nibble is the border, so
 000000r 2                                                        ;   the border follows the background.  Characters
-000000r 2                                                        ;   already on screen keep their colours; VideoClear
+000000r 2                                                        ;   already on screen keep their colors; VideoClear
 000000r 2                                                        ;   fills with the pen
 000000r 2                                                        ;   Brings the console up
 000000r 2                                                        ;   Skips silently if no video card is fitted
@@ -1320,7 +1320,7 @@ Current file: VdpTiles.asm
 000000r 2               VC_LCTRL_SCRX8      = $40                ; b6 horizontal scroll bit 8 (Full mode's 320 pixels)
 000000r 2               
 000000r 2               ; --- AC6502-PICOVDP: attribute byte (layers at 2/4/8bpp, and sprites) ---
-000000r 2               ;   At 1bpp a layer's colour byte is foreground (b7:4) and background (b3:0).
+000000r 2               ;   At 1bpp a layer's color byte is foreground (b7:4) and background (b3:0).
 000000r 2               VC_ATTR_SUBPAL      = $0F                ; b3:0 sub-palette (ignored by an 8bpp layer)
 000000r 2               VC_ATTR_FLIPH       = $10                ; b4 flip horizontally
 000000r 2               VC_ATTR_FLIPV       = $20                ; b5 flip vertically
@@ -1403,9 +1403,9 @@ Current file: VdpTiles.asm
 000000r 2               VC_PALETTE          = $FC00              ; Palette at reset PALBASE: 256 entries of %0000RRRR, %GGGGBBBB
 000000r 2               VC_SPRITE_END       = $D0                ; Sprite Y that ends the list while VC_SPRCTRL_TERM is set
 000000r 2               
-000000r 2               ; --- Colour Constants (palette row 0) ---
-000000r 2               ;   The PICOVDP's default palette puts the sixteen TMS9918 colours in row 0
-000000r 2               ;   at their TMS9918 indices, so these name the same colours they always did.
+000000r 2               ; --- Color Constants (palette row 0) ---
+000000r 2               ;   The PICOVDP's default palette puts the sixteen TMS9918 colors in row 0
+000000r 2               ;   at their TMS9918 indices, so these name the same colors they always did.
 000000r 2               ;   At 1bpp they are the foreground and background nibbles, and for
 000000r 2               ;   VideoSetColor (the pen; its background nibble is also the border).
 000000r 2               ;   Index 0 is transparent unless the layer is opaque.
@@ -1493,13 +1493,13 @@ Current file: VdpTiles.asm
 00000Cr 1               TILE_BYTES      = 32                    ; 4bpp: 8 rows of 4 bytes
 00000Cr 1               TILE_COUNT      = 4
 00000Cr 1               
-00000Cr 1               GREY_ROW        = 1                     ; Palette row 1: the grayscale ramp
+00000Cr 1               GRAY_ROW        = 1                     ; Palette row 1: the grayscale ramp
 00000Cr 1               FIRST_HUE_ROW   = 2                     ; Rows 2-13: twelve hues (SPEC §11)
 00000Cr 1               HUE_ROWS        = 12
 00000Cr 1               
-00000Cr 1               ; Tile 3 draws its diamond in colour 15 of the grayscale row.  That one entry,
+00000Cr 1               ; Tile 3 draws its diamond in color 15 of the grayscale row.  That one entry,
 00000Cr 1               ; palette index $1F, is the one the main loop cycles.
-00000Cr 1               CYCLE_ENTRY     = VC_PALETTE + (GREY_ROW * 16 + 15) * 2
+00000Cr 1               CYCLE_ENTRY     = VC_PALETTE + (GRAY_ROW * 16 + 15) * 2
 00000Cr 1               
 00000Cr 1               ; =============================================================================
 00000Cr 1               ;   Start — Program entry point ($080C)
@@ -1610,7 +1610,7 @@ Current file: VdpTiles.asm
 0000A9r 1               ; -----------------------------------------------------------------------------
 0000A9r 1               ;   Fill the attribute table: a sub-palette for every cell
 0000A9r 1               ; -----------------------------------------------------------------------------
-0000A9r 1               ;   Tile 3 takes the grayscale row, where its diamond is the cycling colour.
+0000A9r 1               ;   Tile 3 takes the grayscale row, where its diamond is the cycling color.
 0000A9r 1               ;   Every other cell takes a hue row, stepping by one every two cells across
 0000A9r 1               ;   and every two cells down, so the hues run in diagonal bands.  The flip,
 0000A9r 1               ;   priority and ninth-bit fields (VC_ATTR_*) stay 0.
@@ -1628,7 +1628,7 @@ Current file: VdpTiles.asm
 0000B9r 1  98             tya
 0000BAr 1  29 01          and #$01
 0000BCr 1  F0 04          beq @AttrHue
-0000BEr 1  A9 01          lda #GREY_ROW                 ; Tile 3
+0000BEr 1  A9 01          lda #GRAY_ROW                 ; Tile 3
 0000C0r 1  80 15          bra @AttrStore
 0000C2r 1               @AttrHue:
 0000C2r 1  8A             txa
@@ -1670,7 +1670,7 @@ Current file: VdpTiles.asm
 0000F9r 1               
 0000F9r 1               @Frame:
 0000F9r 1  20 C3 A0       jsr WaitVBlank                ; Polls STAT3 for the next vertical blank, so
-0000FCr 1                                               ;   the scroll and colour change land between
+0000FCr 1                                               ;   the scroll and color change land between
 0000FCr 1                                               ;   pictures
 0000FCr 1               
 0000FCr 1  EE rr rr       inc ScrollX                   ; Graphics mode's map is 256 pixels wide, so
@@ -1692,7 +1692,7 @@ Current file: VdpTiles.asm
 00011Er 1  AD rr rr       lda FrameCount
 000121r 1  29 07          and #$07                      ; Every eighth frame, the next hue
 000123r 1  D0 03          bne @CheckKey
-000125r 1  20 rr rr       jsr CycleColour
+000125r 1  20 rr rr       jsr CycleColor
 000128r 1               
 000128r 1               @CheckKey:
 000128r 1  20 03 A0       jsr Chrin                     ; C = 1 if a key is waiting
@@ -1720,13 +1720,13 @@ Current file: VdpTiles.asm
 000147r 1  60             rts                           ; Back to BASIC
 000148r 1               
 000148r 1               ; =============================================================================
-000148r 1               ;   CycleColour — write the next hue into palette entry CYCLE_ENTRY
+000148r 1               ;   CycleColor — write the next hue into palette entry CYCLE_ENTRY
 000148r 1               ; =============================================================================
-000148r 1               ;   The PICOVDP watches VRAM writes to the palette window, so the new colour
+000148r 1               ;   The PICOVDP watches VRAM writes to the palette window, so the new color
 000148r 1               ;   is on screen from the next line drawn.  No reload, no dirty flag.
 000148r 1               ;   Modifies: A, X
 000148r 1               
-000148r 1               CycleColour:
+000148r 1               CycleColor:
 000148r 1  AD rr rr       lda HueIndex
 00014Br 1  1A             inc a
 00014Cr 1  C9 0C          cmp #HUE_ROWS
@@ -1826,10 +1826,10 @@ Current file: VdpTiles.asm
 0001D2r 1  0F 08          .byte $0F, $08                ; Rose
 0001D4r 1               
 0001D4r 1               ; Four 4bpp tiles, 32 bytes each: eight rows from the top, two pixels a byte,
-0001D4r 1               ; the high nibble leftmost (SPEC §8).  Each nibble is a colour within the
+0001D4r 1               ; the high nibble leftmost (SPEC §8).  Each nibble is a color within the
 0001D4r 1               ; cell's sub-palette row.
 0001D4r 1               Tiles:
-0001D4r 1               ; Tile 0 — a bevelled block: light top and left edges, dark bottom and right
+0001D4r 1               ; Tile 0 — a beveled block: light top and left edges, dark bottom and right
 0001D4r 1  DD DD DD DB    .byte $DD, $DD, $DD, $DB      ; DDDDDDDB
 0001D8r 1  DB 99 99 73    .byte $DB, $99, $99, $73      ; DB999973
 0001DCr 1  D9 77 77 53    .byte $D9, $77, $77, $53      ; D9777753
@@ -1859,7 +1859,7 @@ Current file: VdpTiles.asm
 00022Cr 1  BB 66 BB 66    .byte $BB, $66, $BB, $66      ; BB66BB66
 000230r 1  BB 66 BB 66    .byte $BB, $66, $BB, $66      ; BB66BB66
 000234r 1               
-000234r 1               ; Tile 3 — a diamond in colour 15, the entry the main loop cycles
+000234r 1               ; Tile 3 — a diamond in color 15, the entry the main loop cycles
 000234r 1  33 33 33 33    .byte $33, $33, $33, $33      ; 33333333
 000238r 1  33 3F F3 33    .byte $33, $3F, $F3, $33      ; 333FF333
 00023Cr 1  33 FF FF 33    .byte $33, $FF, $FF, $33      ; 33FFFF33

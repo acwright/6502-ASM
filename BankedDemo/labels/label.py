@@ -4,8 +4,8 @@
     make label
 
 The pictures aren't drawn here: each is read out of its bank in BankedDemo-128K.crt
-(pattern, colour and name tables at $C000, $C800 and $C820, as Gallery.inc lays them
-out) and painted in the TMS9918A's colours, so the label shows the cart's own bytes.
+(pattern, color and name tables at $C000, $C800 and $C820, as Gallery.inc lays them
+out) and painted in the TMS9918A's colors, so the label shows the cart's own bytes.
 
 The size and the strip are the AC6502-VCS Cart Shell's label template: 76.2 x 38.1 mm,
 corners R3, 1.5 mm of bleed, words 2 mm inside the cut. The symbols in art/ are copied
@@ -38,7 +38,7 @@ INK, CREAM = "#16202c", "#fff4d2"
 # one is fitted, and so does a terminal on the serial port.
 SYMBOLS = ["TMS or VDP", "JOY or KEY outline", "SER outline"]
 
-# The TMS9918A's sixteen colours, 0 transparent (black here).
+# The TMS9918A's sixteen colors, 0 transparent (black here).
 PALETTE = [(0, 0, 0), (0, 0, 0), (33, 200, 66), (94, 220, 120), (84, 85, 237), (125, 118, 252),
            (212, 82, 77), (66, 235, 245), (252, 85, 84), (255, 121, 120), (212, 193, 84),
            (230, 206, 128), (33, 176, 59), (201, 91, 186), (204, 204, 204), (255, 255, 255)]
@@ -84,12 +84,12 @@ def picture(name):
 def bank(k):
     """Bank k's picture, 256 x 192, as the VDP draws it in Graphics I."""
     b = open(CART, "rb").read()[k * 8192:(k + 1) * 8192]
-    pattern, colour, name = b[0:0x800], b[0x800:0x820], b[0x820:0x820 + 768]
+    pattern, color, name = b[0:0x800], b[0x800:0x820], b[0x820:0x820 + 768]
     im = Image.new("RGB", (256, 192))
     px = im.load()
     for cell in range(768):
         p = name[cell]
-        ink, paper = PALETTE[colour[p >> 3] >> 4], PALETTE[colour[p >> 3] & 15]
+        ink, paper = PALETTE[color[p >> 3] >> 4], PALETTE[color[p >> 3] & 15]
         for r in range(8):
             row = pattern[p * 8 + r]
             for bit in range(8):
@@ -107,7 +107,7 @@ def image(im, x, y, w, h):
 
 
 def strip():
-    """The white strip along the bottom, with the symbols centred in it."""
+    """The white strip along the bottom, with the symbols centered in it."""
     size = []
     for t in SYMBOLS:
         head = open(os.path.join(ART, t + ".svg")).read()

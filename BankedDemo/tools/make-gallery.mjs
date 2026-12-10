@@ -232,7 +232,7 @@ function render(picture) {
   }
 
   // Only a KEPT pattern writes its own bytes; a folded one just points at the
-  // neighbour that survived. Writing the folded bytes too would overwrite the
+  // neighbor that survived. Writing the folded bytes too would overwrite the
   // very pattern it was folded into.
   const patterns = new Uint8Array(MAX_PATTERNS * 8);
   if (remap) {
@@ -291,7 +291,7 @@ function emit() {
     const r = render(picture);
     summary.push(
       `  bank $0${n}  ${picture.name.padEnd(10)} ${String(r.distinct).padStart(3)} distinct cells` +
-      (r.folded ? `, ${r.folded} folded into a neighbour` : "")
+      (r.folded ? `, ${r.folded} folded into a neighbor` : "")
     );
     const bank = "BANK0" + n;
     parts.push(`
