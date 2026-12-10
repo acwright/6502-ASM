@@ -1,14 +1,14 @@
 .setcpu "65C02"
 
-; VDP only: this program drives the 6502-PICOVDP's registers directly, so it
+; VDP only: this program drives the AC6502-PICOVDP's registers directly, so it
 ; has no TMS9918A build.  6502-VDP.inc is the include for an ACE with a
-; 6502-PICOVDP running BIOS 2.x.
+; AC6502-PICOVDP running BIOS 2.x.
 .include "../6502-VDP.inc"
 
 .segment "CODE"
 
 ; =============================================================================
-;   VdpTiles — scrolling 4bpp tiles on the 6502-PICOVDP
+;   VdpTiles — scrolling 4bpp tiles on the AC6502-PICOVDP
 ; =============================================================================
 ;   A tour of what the PICOVDP adds to the TMS9918A, in one screen:
 ;
@@ -379,7 +379,7 @@ SetWriteAddr:
 ; =============================================================================
 
 GuardMsg:
-  .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+  .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00
 
 ; The pure hue of each row 2-13 (index 7 of each ramp, SPEC §11), as palette
 ; entries: %0000RRRR, %GGGGBBBB.

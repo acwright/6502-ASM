@@ -154,7 +154,7 @@ Those are the symbols in the label's strip.
 Both cards
 ----------
 
-`make VDP=1` builds against `6502-VDP.inc` for an ACE with a 6502-PICOVDP on
+`make VDP=1` builds against `6502-VDP.inc` for an ACE with an AC6502-PICOVDP on
 BIOS 2.x; the default builds against `6502.inc` for the TMS9918A on BIOS 1.x.
 The body of the program is the same either way, because registers 0–7 mean the
 same thing on both cards and Graphics I is one of them. The VDP build refuses

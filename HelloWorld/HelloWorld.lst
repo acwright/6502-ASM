@@ -4,7 +4,7 @@ Current file: HelloWorld.asm
 
 000000r 1               .setcpu "65C02"
 000000r 1               
-000000r 1               ; make VDP=1 builds for an ACE with a 6502-PICOVDP on BIOS 2.x;
+000000r 1               ; make VDP=1 builds for an ACE with an AC6502-PICOVDP on BIOS 2.x;
 000000r 1               ; the default builds for the TMS9918A on BIOS 1.x.
 000000r 1               .ifdef VDP
 000000r 1               .include "../6502-VDP.inc"

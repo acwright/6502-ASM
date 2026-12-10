@@ -23,7 +23,7 @@ Checks:
               BIOS.inc's own VDP_* names for SPEC values stay internal to the
               BIOS, so every VDP_* symbol in INC must be a Kernal RAM variable
               ($0300-$03FF) that BIOS.dbg defines.
-  SPEC        With --spec (6502-PICOVDP SPEC.md): every register name in §5
+  SPEC        With --spec (AC6502-PICOVDP SPEC.md): every register name in §5
               has a VC_REG_<NAME> at its block address ($10 and up for the
               aliases at $02-$06), and every status register in §6 has a
               VC_STAT<n> equal to n. The STAT8-STAT15 collision map is
@@ -143,7 +143,7 @@ def main():
     ap.add_argument("inc")
     ap.add_argument("--dbg", required=True, help="BIOS.dbg from a tagged build")
     ap.add_argument("--jumptable", required=True, help="tests/fixtures/jumptable.json")
-    ap.add_argument("--spec", help="6502-PICOVDP SPEC.md")
+    ap.add_argument("--spec", help="AC6502-PICOVDP SPEC.md")
     ap.add_argument("--allow", default="", help="ROM names the BIOS doesn't define")
     args = ap.parse_args()
 

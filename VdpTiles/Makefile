@@ -2,7 +2,7 @@ TARGET = VdpTiles
 EIGHTTHREE = VDPTILES
 CONFIG = 6502
 
-# VDP only: VdpTiles drives the 6502-PICOVDP's registers directly, so there is
+# VDP only: VdpTiles drives the AC6502-PICOVDP's registers directly, so there is
 # no TMS9918A build and its outputs carry no -VDP suffix.
 # ROM=path runs the build on that BIOS image instead of the bundled one.
 VDP = 1

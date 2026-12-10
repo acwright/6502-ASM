@@ -4,21 +4,21 @@ Current file: BankedDemo.asm
 
 000000r 1               .setcpu "65C02"
 000000r 1               
-000000r 1               ; make VDP=1 builds for an ACE with a 6502-PICOVDP on BIOS 2.x;
+000000r 1               ; make VDP=1 builds for an ACE with an AC6502-PICOVDP on BIOS 2.x;
 000000r 1               ; the default builds for the TMS9918A on BIOS 1.x.
 000000r 1               .ifdef VDP
 000000r 1               .include "../6502-VDP.inc"
 000000r 2               ; =============================================================================
-000000r 2               ;   6502-VDP.inc — the AC6502 ACE with a 6502-PICOVDP
+000000r 2               ;   6502-VDP.inc — the AC6502 ACE with an AC6502-PICOVDP
 000000r 2               ; =============================================================================
 000000r 2               ;
 000000r 2               ;   CPU:       WDC 65C02S
-000000r 2               ;   Video:     6502-PICOVDP (SPEC draft 0.5)
+000000r 2               ;   Video:     AC6502-PICOVDP (SPEC draft 0.5)
 000000r 2               ;   BIOS:      v2.2.0
 000000r 2               ;   Assembler: ca65 (cc65 toolchain) — uses := for absolute symbols
 000000r 2               ;
 000000r 2               ;   Include this file in programs for an ACE whose video card is a
-000000r 2               ;   6502-PICOVDP, running BIOS 2.x, to access Kernal routines, IO hardware
+000000r 2               ;   AC6502-PICOVDP, running BIOS 2.x, to access Kernal routines, IO hardware
 000000r 2               ;   registers, system variables, and useful constants.  It names the
 000000r 2               ;   PICOVDP's second port pair, its registers, status registers and bit
 000000r 2               ;   fields as VC_* equates.
@@ -38,7 +38,7 @@ Current file: BankedDemo.asm
 000000r 2               ;
 000000r 2               ;   NAMES
 000000r 2               ;   -----
-000000r 2               ;   A name for something the 6502-PICOVDP SPEC defines (a register, a bit
+000000r 2               ;   A name for something the AC6502-PICOVDP SPEC defines (a register, a bit
 000000r 2               ;   field, a capability bit, a font ID, a status value) is VC_*, as in
 000000r 2               ;   VC_REG_FONT and VC_CAP_FONT.  A name for something the BIOS defines (a
 000000r 2               ;   Kernal entry, a RAM variable, an HW_* flag) is BIOS.inc's own, as in
@@ -69,7 +69,7 @@ Current file: BankedDemo.asm
 000000r 2               ;   $9000-$9003   IO 5: Serial (R6551AP ACIA)
 000000r 2               ;   $9400-$940F   IO 6: GPIO (65C22 VIA — keyboard & joysticks)
 000000r 2               ;   $9800-$981C   IO 7: Sound (SID / ARMSID)
-000000r 2               ;   $9C00-$9C03   IO 8: Video (6502-PICOVDP, two port pairs)
+000000r 2               ;   $9C00-$9C03   IO 8: Video (AC6502-PICOVDP, two port pairs)
 000000r 2               ;   $A000-$A0FF   Kernal Jump Table (stable entry points)
 000000r 2               ;   $A100-$BFFF   Kernal Implementation
 000000r 2               ;   $C000-$FEFF   BASIC Interpreter
@@ -96,7 +96,7 @@ Current file: BankedDemo.asm
 000000r 2               ;
 000000r 2               ;   VIDEO CONSOLE
 000000r 2               ;   -------------
-000000r 2               ;   The probe sets HW_VID only for a 6502-PICOVDP (STAT4 = VC_ID) whose STAT6
+000000r 2               ;   The probe sets HW_VID only for an AC6502-PICOVDP (STAT4 = VC_ID) whose STAT6
 000000r 2               ;   has VC_CAP_FONT set; it records STAT5 in VDP_FW and STAT6 in VDP_CAPS.
 000000r 2               ;   STAT5 gates nothing.  KernalInit leaves the card as its own reset does:
 000000r 2               ;   the legacy submode (VMODE $0), unscrolled.  The first Chrout,
@@ -148,7 +148,7 @@ Current file: BankedDemo.asm
 000000r 2               ;   IO_MODE
 000000r 2               ;   -------
 000000r 2               ;   Bit 0 of IO_MODE selects the console output device:
-000000r 2               ;     0 = Video (6502-PICOVDP)    1 = Serial (R6551AP)
+000000r 2               ;     0 = Video (AC6502-PICOVDP)    1 = Serial (R6551AP)
 000000r 2               ;   Chrout ($A000) dispatches automatically based on IO_MODE.
 000000r 2               ;   Use SetIOMode / GetIOMode to change or query the active console.
 000000r 2               ;
@@ -224,7 +224,7 @@ Current file: BankedDemo.asm
 000000r 2               HW_SC               = %00010000          ; Bit 4: Serial card    (IO 5, R6551AP)
 000000r 2               HW_GPIO             = %00100000          ; Bit 5: GPIO card      (IO 6, 65C22 VIA — keyboard/joysticks)
 000000r 2               HW_SID              = %01000000          ; Bit 6: Sound card     (IO 7, SID/ARMSID)
-000000r 2               HW_VID              = %10000000          ; Bit 7: Video card     (IO 8, a 6502-PICOVDP with the built-in font)
+000000r 2               HW_VID              = %10000000          ; Bit 7: Video card     (IO 8, an AC6502-PICOVDP with the built-in font)
 000000r 2               
 000000r 2               ; BRK register save area.  The BRK handler fills it and prints a report:
 000000r 2               ;     BREAK $nn AT $xxxx
@@ -356,7 +356,7 @@ Current file: BankedDemo.asm
 000000r 2               GetIOMode           := $A012             ; Get IO_MODE
 000000r 2                                                        ;   Out: A = current IO_MODE
 000000r 2               
-000000r 2               ; --- Video console (6502-PICOVDP) ---
+000000r 2               ; --- Video console (AC6502-PICOVDP) ---
 000000r 2               ;   The console entries marked "brings the console up" call InitVideo and
 000000r 2               ;   clear the screen first if nothing has since KernalInit (VID_MODE = $00).
 000000r 2               InitVideo           := $A015             ; Put the PICOVDP in the Kernal's Text-mode console
@@ -1182,7 +1182,7 @@ Current file: BankedDemo.asm
 000000r 2               SID_NOTE_Bb7        = SID_NOTE_AS7
 000000r 2               ; Note: B7 (~3951 Hz = $102F0) exceeds the 16-bit SID register — not defined
 000000r 2               
-000000r 2               ; --- Video Card (6502-PICOVDP) (IO 8: $9C00-$9C03) ---
+000000r 2               ; --- Video Card (AC6502-PICOVDP) (IO 8: $9C00-$9C03) ---
 000000r 2               ;   Two complete, independent port pairs.  Each has its own VRAM pointer,
 000000r 2               ;   read-ahead byte, command flip-flop and status selector; both reach the
 000000r 2               ;   same 64 KB of VRAM and the same registers (VBANK and VINC included).
@@ -1288,7 +1288,7 @@ Current file: BankedDemo.asm
 000000r 2               VID_ATTR_TABLE      = $0400              ; VRAM address of attribute table (960 bytes, fg<<4 | bg; L0ATTR = $01)
 000000r 2               VID_PATTERN_TABLE   = $0800              ; VRAM address of pattern/character table (2048 bytes; L0PAT = $01)
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: MODE0 / MODE1 bits ---
+000000r 2               ; --- AC6502-PICOVDP: MODE0 / MODE1 bits ---
 000000r 2               ;   M1, M2 and M3 select the display mode only while VMODE is VC_VMODE_LEGACY.
 000000r 2               VC_MODE0_M3         = %00000010          ; M3 legacy mode select
 000000r 2               VC_MODE1_DISP       = %01000000          ; Display enable (clear: backdrop only)
@@ -1298,14 +1298,14 @@ Current file: BankedDemo.asm
 000000r 2               VC_MODE1_SPRSIZE    = %00000010          ; Sprite size: 0 = 8×8, 1 = 16×16
 000000r 2               VC_MODE1_SPRMAG     = %00000001          ; Magnify sprites ×2
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: VMODE values ---
+000000r 2               ; --- AC6502-PICOVDP: VMODE values ---
 000000r 2               VC_VMODE_LEGACY     = $0                 ; M1/M2/M3 select the mode (reset); $5-$F behave as $0
 000000r 2               VC_VMODE_TEXT       = $1                 ; 40×24 cells of 6×8, 240×192
 000000r 2               VC_VMODE_COMPACT    = $2                 ; 32×24 cells of 8×8, 256×192
 000000r 2               VC_VMODE_GRAPHICS   = $3                 ; 32×30 cells of 8×8, 256×240
 000000r 2               VC_VMODE_FULL       = $4                 ; 40×30 cells of 8×8, 320×240, no border
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: L0CTRL / L1CTRL bits ---
+000000r 2               ; --- AC6502-PICOVDP: L0CTRL / L1CTRL bits ---
 000000r 2               ;   Pick one depth and one attribute source, then OR in the flags.
 000000r 2               VC_LCTRL_1BPP       = $00                ; b1:0 bit depth — 8 bytes per tile
 000000r 2               VC_LCTRL_2BPP       = $01                ;   16 bytes per tile
@@ -1319,7 +1319,7 @@ Current file: BankedDemo.asm
 000000r 2               VC_LCTRL_OPAQUE     = $20                ; b5 index 0 opaque
 000000r 2               VC_LCTRL_SCRX8      = $40                ; b6 horizontal scroll bit 8 (Full mode's 320 pixels)
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: attribute byte (layers at 2/4/8bpp, and sprites) ---
+000000r 2               ; --- AC6502-PICOVDP: attribute byte (layers at 2/4/8bpp, and sprites) ---
 000000r 2               ;   At 1bpp a layer's colour byte is foreground (b7:4) and background (b3:0).
 000000r 2               VC_ATTR_SUBPAL      = $0F                ; b3:0 sub-palette (ignored by an 8bpp layer)
 000000r 2               VC_ATTR_FLIPH       = $10                ; b4 flip horizontally
@@ -1327,7 +1327,7 @@ Current file: BankedDemo.asm
 000000r 2               VC_ATTR_PRIORITY    = $40                ; b6 priority (layer tile in front of sprites; sprite in front of layer 1)
 000000r 2               VC_ATTR_BIT8        = $80                ; b7 layer: pattern index bit 8 (2/4bpp); sprite: X bit 8
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: SPRCTRL bits ---
+000000r 2               ; --- AC6502-PICOVDP: SPRCTRL bits ---
 000000r 2               VC_SPRCTRL_ENABLE   = $01                ; b0 sprites enable
 000000r 2               VC_SPRCTRL_COLLIDE  = $02                ; b1 collision detection enable
 000000r 2               VC_SPRCTRL_TERM     = $04                ; b2 a Y of VC_SPRITE_END ends the sprite list
@@ -1337,13 +1337,13 @@ Current file: BankedDemo.asm
 000000r 2               VC_SPRCTRL_4BPP     = $20
 000000r 2               VC_SPRCTRL_8BPP     = $30
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: interrupt sources (IRQEN bits, latched in STAT1) ---
+000000r 2               ; --- AC6502-PICOVDP: interrupt sources (IRQEN bits, latched in STAT1) ---
 000000r 2               VC_IRQ_VBLANK       = $01                ; b0 end of the active picture, once a frame
 000000r 2               VC_IRQ_SCANLINE     = $02                ; b1 display line matches IRQLINE
 000000r 2               VC_IRQ_OVERFLOW     = $04                ; b2 a sprite was dropped, at most once a frame
 000000r 2               VC_IRQ_COLLISION    = $08                ; b3 two sprites collided, at most once a frame
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: status registers (values for STATSEL_A / STATSEL_B) ---
+000000r 2               ; --- AC6502-PICOVDP: status registers (values for STATSEL_A / STATSEL_B) ---
 000000r 2               ;   Reading STAT0 clears its flags, STAT7, the collision map and the vblank,
 000000r 2               ;   overflow and collision latches in STAT1.  Reading STAT1 clears only the
 000000r 2               ;   STAT1 latches — so a handler on port B reads STAT1 and foreground code
@@ -1367,7 +1367,7 @@ Current file: BankedDemo.asm
 000000r 2               VC_STAT3_VBLANK     = $01                ; Vertical blanking (borders included)
 000000r 2               VC_STAT3_HBLANK     = $02                ; Horizontal blanking (advisory)
 000000r 2               
-000000r 2               VC_ID               = $AC                ; STAT4 on a 6502-PICOVDP
+000000r 2               VC_ID               = $AC                ; STAT4 on an AC6502-PICOVDP
 000000r 2               
 000000r 2               VC_CAP_LAYER2       = $01                ; STAT6 b0 two layers
 000000r 2               VC_CAP_8BPP         = $02                ; STAT6 b1 8bpp layer
@@ -1378,7 +1378,7 @@ Current file: BankedDemo.asm
 000000r 2                                                        ; STAT6 b6 reserved (a blitter)
 000000r 2               VC_CAP_FONT         = $80                ; STAT6 b7 built-in font: VC_REG_FONT and font $00, loaded at reset
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: FONT values ---
+000000r 2               ; --- AC6502-PICOVDP: FONT values ---
 000000r 2               ;   Reset writes font VC_FONT_CP437 to $0800-$0FFF (VID_PATTERN_TABLE), so a
 000000r 2               ;   program that selects Text and sets L0PAT = $01 finds it already there.
 000000r 2               ;   InitVideo loads it again, and VdpLoadFont loads it for layer 0 and waits.
@@ -1399,7 +1399,7 @@ Current file: BankedDemo.asm
 000000r 2               VC_FONT_LAYER1      = $80                ; b7 set: layer 1's pattern table (L1PAT × $800)
 000000r 2               VC_FONT_CP437       = $00                ; Font $00: CP437, 6×8, 2,048 bytes (glyph n at n × 8)
 000000r 2               
-000000r 2               ; --- 6502-PICOVDP: VRAM ---
+000000r 2               ; --- AC6502-PICOVDP: VRAM ---
 000000r 2               VC_PALETTE          = $FC00              ; Palette at reset PALBASE: 256 entries of %0000RRRR, %GGGGBBBB
 000000r 2               VC_SPRITE_END       = $D0                ; Sprite Y that ends the list while VC_SPRCTRL_TERM is set
 000000r 2               
@@ -1517,7 +1517,7 @@ Current file: BankedDemo.asm
 000000r 1               ; =============================================================================
 000000r 1               ;   The values below are what go in registers 2-6: each is the table's VRAM
 000000r 1               ;   address divided by the granularity that register has. Registers 0-7 mean
-000000r 1               ;   the same thing on the TMS9918A and on the 6502-PICOVDP, which is why this
+000000r 1               ;   the same thing on the TMS9918A and on the AC6502-PICOVDP, which is why this
 000000r 1               ;   program has one body and two includes.
 000000r 1               ; =============================================================================
 000000r 1               
@@ -1945,58 +1945,58 @@ Current file: BankedDemo.asm
 0001C0r 1               
 0001C0r 1               .ifdef VDP
 0001C0r 1               NeedsBios2Msg:
-0001C0r 1  4E 45 45 44    .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+0001C0r 1  4E 45 45 44    .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00
 0001C4r 1  53 20 42 49  
 0001C8r 1  4F 53 20 32  
-0001E2r 1               .endif
-0001E2r 1               
-0001E2r 1               ; =============================================================================
-0001E2r 1               ;   Interrupt trampolines
-0001E2r 1               ; =============================================================================
-0001E2r 1               ;   KernalInit has already pointed the RAM vectors at the default handlers, so
-0001E2r 1               ;   bouncing through them keeps keyboard and serial input working without
-0001E2r 1               ;   writing a handler.
-0001E2r 1               ;
-0001E2r 1               ;   Both live in FIXED, which is the rule for any handler on a banked cart: a
-0001E2r 1               ;   handler in a bank is reachable only while that bank happens to be selected.
-0001E2r 1               ;   These two touch no banked data, so they need no bank save and restore
-0001E2r 1               ;   either — a handler that DID would read BANKSHDW, select its own bank, and
-0001E2r 1               ;   put the old one back through SetBank before returning.
-0001E2r 1               ; =============================================================================
-0001E2r 1               
-0001E2r 1               IrqTrampoline:
-0001E2r 1  6C 00 03       jmp (IRQ_PTR)                 ; Dispatch through the RAM IRQ vector
+0001E5r 1               .endif
 0001E5r 1               
-0001E5r 1               NmiTrampoline:
-0001E5r 1  6C 04 03       jmp (NMI_PTR)                 ; Dispatch through the RAM NMI vector
+0001E5r 1               ; =============================================================================
+0001E5r 1               ;   Interrupt trampolines
+0001E5r 1               ; =============================================================================
+0001E5r 1               ;   KernalInit has already pointed the RAM vectors at the default handlers, so
+0001E5r 1               ;   bouncing through them keeps keyboard and serial input working without
+0001E5r 1               ;   writing a handler.
+0001E5r 1               ;
+0001E5r 1               ;   Both live in FIXED, which is the rule for any handler on a banked cart: a
+0001E5r 1               ;   handler in a bank is reachable only while that bank happens to be selected.
+0001E5r 1               ;   These two touch no banked data, so they need no bank save and restore
+0001E5r 1               ;   either — a handler that DID would read BANKSHDW, select its own bank, and
+0001E5r 1               ;   put the old one back through SetBank before returning.
+0001E5r 1               ; =============================================================================
+0001E5r 1               
+0001E5r 1               IrqTrampoline:
+0001E5r 1  6C 00 03       jmp (IRQ_PTR)                 ; Dispatch through the RAM IRQ vector
 0001E8r 1               
-0001E8r 1               ; =============================================================================
-0001E8r 1               ;   The pictures — BANK00 through BANK07
-0001E8r 1               ; =============================================================================
-0001E8r 1               
-0001E8r 1               .include "Gallery.inc"
-0001E8r 2               ; =============================================================================
-0001E8r 2               ;   Gallery.inc — eight pictures, one per bank
-0001E8r 2               ; =============================================================================
-0001E8r 2               ;   GENERATED by tools/make-gallery.mjs. Do not edit; `make gallery` rewrites
-0001E8r 2               ;   it and `make check-gallery` fails on a stale copy.
-0001E8r 2               ;
-0001E8r 2               ;   Every bank has the same layout, which is what lets one ShowPicture read
-0001E8r 2               ;   any of them:
-0001E8r 2               ;
-0001E8r 2               ;     $C000  PIC_PATTERNS  2,048   256 patterns of 8 rows, msb leftmost
-0001E8r 2               ;     $C800  PIC_COLORS       32   ink << 4 | paper, one per 8 patterns
-0001E8r 2               ;     $C820  PIC_NAMES       768   32 x 24 cells, each naming a pattern
-0001E8r 2               ;
-0001E8r 2               ;   2,848 bytes of an 8,192-byte bank. The rest is $FF, and that is fine: a
-0001E8r 2               ;   bank is 8 KB whether you fill it or not. Eight of these is 22,784 bytes,
-0001E8r 2               ;   which is 6,406 more than the 16,378 a fixed cartridge has — which is the
-0001E8r 2               ;   whole reason this demo is banked.
-0001E8r 2               ; =============================================================================
-0001E8r 2               
-0001E8r 2               ; --- Checkers — bank $00 ---------------------------------------------------
-0001E8r 2               
-0001E8r 2               .segment "BANK00"
+0001E8r 1               NmiTrampoline:
+0001E8r 1  6C 04 03       jmp (NMI_PTR)                 ; Dispatch through the RAM NMI vector
+0001EBr 1               
+0001EBr 1               ; =============================================================================
+0001EBr 1               ;   The pictures — BANK00 through BANK07
+0001EBr 1               ; =============================================================================
+0001EBr 1               
+0001EBr 1               .include "Gallery.inc"
+0001EBr 2               ; =============================================================================
+0001EBr 2               ;   Gallery.inc — eight pictures, one per bank
+0001EBr 2               ; =============================================================================
+0001EBr 2               ;   GENERATED by tools/make-gallery.mjs. Do not edit; `make gallery` rewrites
+0001EBr 2               ;   it and `make check-gallery` fails on a stale copy.
+0001EBr 2               ;
+0001EBr 2               ;   Every bank has the same layout, which is what lets one ShowPicture read
+0001EBr 2               ;   any of them:
+0001EBr 2               ;
+0001EBr 2               ;     $C000  PIC_PATTERNS  2,048   256 patterns of 8 rows, msb leftmost
+0001EBr 2               ;     $C800  PIC_COLORS       32   ink << 4 | paper, one per 8 patterns
+0001EBr 2               ;     $C820  PIC_NAMES       768   32 x 24 cells, each naming a pattern
+0001EBr 2               ;
+0001EBr 2               ;   2,848 bytes of an 8,192-byte bank. The rest is $FF, and that is fine: a
+0001EBr 2               ;   bank is 8 KB whether you fill it or not. Eight of these is 22,784 bytes,
+0001EBr 2               ;   which is 6,406 more than the 16,378 a fixed cartridge has — which is the
+0001EBr 2               ;   whole reason this demo is banked.
+0001EBr 2               ; =============================================================================
+0001EBr 2               
+0001EBr 2               ; --- Checkers — bank $00 ---------------------------------------------------
+0001EBr 2               
+0001EBr 2               .segment "BANK00"
 000000r 2               
 000000r 2               Pic0:
 000000r 2                 ; pattern table

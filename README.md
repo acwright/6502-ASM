@@ -89,7 +89,7 @@ Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) a
 
 ### Available Targets
 
-- `make` or `make all` - Build the program (`make VDP=1` builds the 6502-PICOVDP version, see [Choosing a build](#choosing-a-build))
+- `make` or `make all` - Build the program (`make VDP=1` builds the AC6502-PICOVDP version, see [Choosing a build](#choosing-a-build))
 - `make view` - Display hexdump of the built program
 - `make woz` - Create a Wozmon compatible file using [bin2woz](https://github.com/acwright/bin2woz)
 - `make cf` - Create a CompactFlash disk image containing the program
@@ -126,13 +126,13 @@ lives.
 | Program | Machine | Include | Config | Output |
 |---|---|---|---|---|
 | `HelloWorld` | AC6502 (ACE), TMS9918A, BIOS 1.x | `6502.inc` | `6502.cfg` | `HelloWorld.prg` loaded at `$0800` |
-| `HelloWorld` (`VDP=1`) | ACE with 6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502.cfg` | `HelloWorld-VDP.prg` loaded at `$0800` |
+| `HelloWorld` (`VDP=1`) | ACE with AC6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502.cfg` | `HelloWorld-VDP.prg` loaded at `$0800` |
 | `HelloWorldCart` | AC6502 (ACE), TMS9918A, BIOS 1.x | `6502.inc` | `6502-16K.cfg` | `HelloWorldCart.crt` ROM at `$C000` |
-| `HelloWorldCart` (`VDP=1`) | ACE with 6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502-16K.cfg` | `HelloWorldCart-VDP.crt` ROM at `$C000` |
+| `HelloWorldCart` (`VDP=1`) | ACE with AC6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502-16K.cfg` | `HelloWorldCart-VDP.crt` ROM at `$C000` |
 | `HelloWorldCart` (`FLASH=512K`) | AC6502 (ACE), TMS9918A, BIOS 1.x | `6502.inc` | `6502-512K.cfg` | `HelloWorldCart-512K.crt` Flash Cart |
 | `BankedDemo` | AC6502 (ACE), TMS9918A, BIOS 1.x | `6502.inc` | `6502-512K.cfg` | `BankedDemo-512K.crt` Flash Cart |
-| `BankedDemo` (`VDP=1`) | ACE with 6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502-512K.cfg` | `BankedDemo-VDP-512K.crt` Flash Cart |
-| `VdpTiles` | ACE with 6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502.cfg` | `VdpTiles.prg` loaded at `$0800` |
+| `BankedDemo` (`VDP=1`) | ACE with AC6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502-512K.cfg` | `BankedDemo-VDP-512K.crt` Flash Cart |
+| `VdpTiles` | ACE with AC6502-PICOVDP, BIOS 2.x | `6502-VDP.inc` | `6502.cfg` | `VdpTiles.prg` loaded at `$0800` |
 | The KIM programs (below) | AC6502 KIM | `6502-KIM.inc` | `6502-KIM.cfg` | `.bin` loaded at `$0800` |
 
 ### The includes
@@ -142,7 +142,7 @@ Kernal jump table, BASIC, the Monitor, video, sound, storage, the RTC and the
 VIA. It follows the 1.x line, at **BIOS 1.8** now, and changes only for a 1.x fix.
 
 `6502-VDP.inc` describes an ACE whose video card is a
-[6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP), running BIOS 2.x.
+[AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP), running BIOS 2.x.
 It stands alone rather than layering on `6502.inc`, and follows its section
 order, so `diff 6502.inc 6502-VDP.inc` shows what 2.x changed:
 
@@ -176,7 +176,7 @@ not fitted, and it does not name the hardware that is.
 ### Choosing a build
 
 `make` builds for every ACE on BIOS 1.x. `make VDP=1` builds for an ACE
-converted to a 6502-PICOVDP, on BIOS 2.x, and writes its outputs beside the
+converted to an AC6502-PICOVDP, on BIOS 2.x, and writes its outputs beside the
 legacy ones with a `-VDP` suffix. `make VDP=1` at the top level builds every
 program that has a VDP build; the KIM programs ignore it.
 
@@ -312,7 +312,7 @@ A program here is a directory: the top-level Makefile picks up anything with a
    program has a VDP build, `make VDP=1` writes it beside the legacy one with a
    `-VDP` suffix.
 4. **Say which machine it is for.** A KIM program uses `6502-KIM.inc` and
-   `6502-KIM.cfg`; a program that needs a 6502-PICOVDP uses `6502-VDP.inc` and
+   `6502-KIM.cfg`; a program that needs an AC6502-PICOVDP uses `6502-VDP.inc` and
    runs on BIOS 2.x only. Put that in the directory's README, and see
    [Targets, includes and configs](#targets-includes-and-configs) for which
    pair goes with which machine.
@@ -334,7 +334,7 @@ on the documentation site.
 
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.inc` (1.x) and `6502-VDP.inc` (2.x)
-- [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.inc`, and the `SPEC.md` its `VC_*` names come from
+- [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.inc`, and the `SPEC.md` its `VC_*` names come from
 - [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run these programs without hardware
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) — template for starting a new program in RAM
 - [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — template for starting a new cartridge
