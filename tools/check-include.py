@@ -7,7 +7,7 @@
 Always point it at a build of a tag, made in scratch:
 
     T=$(mktemp -d)
-    git -C ../6502-BIOS archive v1.6 | tar -x -C $T && make -C $T build
+    git -C ../AC6502-BIOS archive v1.6 | tar -x -C $T && make -C $T build
     python3 tools/check-include.py 6502.inc --dbg $T/BIOS.dbg \\
             --jumptable $T/tests/fixtures/jumptable.json \\
             --allow MONITOR_ENTRY,MONITOR_BRK_ENTRY

@@ -46,8 +46,8 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--crt", default=str(HERE.parent / "6502-CRT"),
-                    help="a 6502-CRT checkout (default: ../6502-CRT)")
+    ap.add_argument("--crt", default=str(HERE.parent / "AC6502-CRT"),
+                    help="a 6502-CRT checkout (default: ../AC6502-CRT)")
     ap.add_argument("--list", action="store_true", help="list the copies and exit")
     args = ap.parse_args()
 
