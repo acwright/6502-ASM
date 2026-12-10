@@ -28,7 +28,7 @@ jobs, both found on an ACE at the bench (2026-11-21):
   face value, the bounce looked like a release, so one push stepped twice: once
   at the push and once at the real release.
 
-The step is taken when the stick comes back to centre, so a held stick steps
+The step is taken when the stick comes back to center, so a held stick steps
 nothing until it is let go. Any program that polls a stick in a loop should read
 it at most once a frame, for the first reason.
 
@@ -54,7 +54,7 @@ whichever bank is selected:
 | Address | Size | What |
 |---|--:|---|
 | `$C000` | 2,048 | pattern table — 256 patterns of 8 rows, msb leftmost |
-| `$C800` | 32 | colour table — `ink << 4 \| paper`, one per 8 patterns |
+| `$C800` | 32 | color table — `ink << 4 \| paper`, one per 8 patterns |
 | `$C820` | 768 | name table — 32 × 24 cells, each naming a pattern |
 
 2,848 bytes of an 8,192-byte bank; the rest is `$FF`. A bank is 8 KB whether
@@ -135,7 +135,7 @@ is a mosaic and these are geometric on purpose. Two of them — Rings and Spiral
 — are drawn on a two-pixel grid rather than a one-pixel one: at full resolution
 a circle crosses 487 of the 768 cells differently and the pattern table cannot
 hold them all. The generator prints the distinct-cell count for each picture,
-and folds anything over 256 into its nearest neighbour rather than failing.
+and folds anything over 256 into its nearest neighbor rather than failing.
 
 The label
 ---------

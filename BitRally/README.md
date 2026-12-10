@@ -33,7 +33,7 @@ killable, and runs back to the other. Seven steps between the zones, fourteen fo
 round trip — so a zone you have just missed is a long wait away, and you get to watch
 the bit coming at you the whole way in.
 
-Every round is dealt fresh: the bit starts at a **random position** travelling in a
+Every round is dealt fresh: the bit starts at a **random position** traveling in a
 **random direction**, so there is no reading the rhythm from the round before. It
 never starts inside a kill zone — that would be a free point for whoever happened to
 own that end.

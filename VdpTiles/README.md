@@ -1,7 +1,7 @@
 VDP Tiles
 =========
 
-Scrolls a screen of 4bpp tiles diagonally and cycles one palette colour, on an
+Scrolls a screen of 4bpp tiles diagonally and cycles one palette color, on an
 ACE with an AC6502-PICOVDP running BIOS 2.x. Press any key to return to BASIC.
 
 It is a VDP-only example: it includes `6502-VDP.inc` and drives the PICOVDP's
