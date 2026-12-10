@@ -8,7 +8,7 @@ CONFIG = 6502
 VDP = 1
 OUT      = $(TARGET)
 ASFLAGS  = --asm-define VDP
-# --vdp picovdp needs 6502-EMULATOR 3.x or later
+# --vdp picovdp needs AC6502-EMULATOR 3.x or later
 RUNFLAGS = --vdp picovdp
 RUNFLAGS += $(if $(ROM),--rom $(ROM))
 

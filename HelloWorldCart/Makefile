@@ -7,7 +7,7 @@ VDP ?= 0
 ifeq ($(VDP),1)
   SUFFIX   = -VDP
   ASFLAGS  = --asm-define VDP
-  # --vdp picovdp needs 6502-EMULATOR 3.x or later
+  # --vdp picovdp needs AC6502-EMULATOR 3.x or later
   RUNFLAGS = --vdp picovdp
 else
   SUFFIX   =
@@ -57,7 +57,7 @@ all-flash:
 view:
 	hexdump -C $(OUT).crt
 
-# A banked image needs 6502-EMULATOR 3.4.0 or later. On 3.3.0 the cartridge is
+# A banked image needs AC6502-EMULATOR 3.4.0 or later. On 3.3.0 the cartridge is
 # dropped without a word and the machine boots to BASIC.
 run:
 	6502 run $(RUNFLAGS) --cart $(OUT).crt

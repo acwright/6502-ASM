@@ -2,8 +2,8 @@ AC6502-ASM
 ========
 
 Assembly code for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
-> Several of these programs are walked through line by line in [Worked projects](https://acwright.github.io/6502-DOCS/assembly/projects).
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
+> Several of these programs are walked through line by line in [Worked projects](https://docs.ac6502.org/assembly/projects).
 
 ## What this repository is for
 
@@ -85,7 +85,7 @@ For more information, see the [cffs project](https://github.com/AC6502/AC6502-CF
 
 #### 6502 CLI
 
-Installed via the [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) app's Settings → Command Line → Install. Required for the `make run` target.
+Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) app's Settings → Command Line → Install. Required for the `make run` target.
 
 ### Available Targets
 
@@ -250,11 +250,11 @@ from the byte count and only warns when the name disagrees.
 The four configs are copies of AC6502-CRT's, which generates them, and
 `make check-copies` fails on a stale one. The segment name in them is the
 value you write to the bank register: `.segment "BANK07"` is reached with
-`lda #$07`. `BankedDemo` is the worked example, and the 6502-DOCS chapter
-[Bigger cartridges](https://acwright.github.io/6502-DOCS/assembly/flash-carts)
+`lda #$07`. `BankedDemo` is the worked example, and the AC6502-DOCS chapter
+[Bigger cartridges](https://docs.ac6502.org/assembly/flash-carts)
 is the explanation.
 
-`make FLASH=...` needs 6502-EMULATOR 3.4.0 or later to run: an older emulator
+`make FLASH=...` needs AC6502-EMULATOR 3.4.0 or later to run: an older emulator
 drops a cartridge that is not 32,768 bytes without a word, and boots to BASIC.
 
 ## The KIM programs
@@ -327,7 +327,7 @@ A program here is a directory: the top-level Makefile picks up anything with a
 
 Then open a pull request. If the program turned into something with a life of
 its own while you were writing it, give it a repository of its own instead and
-[add it to the software list](https://acwright.github.io/6502-DOCS/software/)
+[add it to the software list](https://docs.ac6502.org/software/)
 on the documentation site.
 
 ## Related
@@ -335,13 +335,13 @@ on the documentation site.
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.inc` (1.x) and `6502-VDP.inc` (2.x)
 - [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.inc`, and the `SPEC.md` its `VC_*` names come from
-- [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run these programs without hardware
+- [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run these programs without hardware
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) — template for starting a new program in RAM
 - [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — template for starting a new cartridge
 - [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — template for starting a new raw binary
 - [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — the same kind of collection for BASIC listings
 - [AC6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
-- [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the assembly guide these programs illustrate
+- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site: the assembly guide these programs illustrate
 
 ## License
 

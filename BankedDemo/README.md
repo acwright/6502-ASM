@@ -105,7 +105,7 @@ Run:
     make run
     make run FLASH=128K
 
-**`make run` needs 6502-EMULATOR 3.4.0 or later.** On 3.3.0 the cartridge is
+**`make run` needs AC6502-EMULATOR 3.4.0 or later.** On 3.3.0 the cartridge is
 dropped without a word and the machine boots to BASIC — `Cart.load()` takes
 32,768 bytes and says nothing about the other sizes — so a silent BASIC prompt
 is the symptom of an old emulator, not of a broken cartridge.

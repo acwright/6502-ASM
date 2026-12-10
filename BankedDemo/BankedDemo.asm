@@ -49,9 +49,9 @@
 ;   bank. The zero-page shadow, and why it is written before the register. The
 ;   fact that a VDP upload out of the window is an ordinary `lda (ptr),y` and
 ;   nothing else. AC6502-CRT's Cart.asm is the fully commented template; the
-;   6502-DOCS chapter *Bigger cartridges* is the explanation.
+;   AC6502-DOCS chapter *Bigger cartridges* is the explanation.
 ;
-;   NEEDS 6502-EMULATOR 3.4.0 OR LATER. On 3.3.0 the cartridge is dropped
+;   NEEDS AC6502-EMULATOR 3.4.0 OR LATER. On 3.3.0 the cartridge is dropped
 ;   without a word and the machine boots to BASIC instead — Cart.load() takes
 ;   32,768 bytes and nothing else, and says nothing about the other sizes.
 ; =============================================================================
