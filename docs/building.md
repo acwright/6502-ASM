@@ -74,6 +74,9 @@ Not every program offers every target: `woz` and `cf` belong to programs
 loaded into RAM, and `eeprom`, `flash` and `all-flash` to cartridges.
 
 At the top level, `make check-copies` checks the files this repository holds a
+copy of — the two ACE includes and the four banked cartridge configs — against
+the other repositories that hold them.
+
 ## Example
 
 ```bash
@@ -127,7 +130,7 @@ checks the file against a build of a BIOS tag and the SPEC's tables.
 
 Both ACE includes are kept identical across the repositories that ship a copy
 (AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C). `make check-copies` compares this
-repository's against AC6502-CRT's and fails if they have drifted apart.
+repository's with all four and fails if any has drifted apart.
 
 `6502-KIM.inc` describes the KIM, which is not a stock ACE. The Keypad Card
 overlays `$C000-$FFFF` and is decoded before ROM, so the machine boots into a

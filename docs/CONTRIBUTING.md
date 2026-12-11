@@ -6,8 +6,9 @@ For anyone changing this repository's files. To build or run a program, the [REA
 
 - The tools in [Building the programs](building.md#prerequisites): cc65, bin2woz for the `.woz` files, and cffs and the
   `6502` command for the programs that load from BASIC.
-- [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) checked out beside this repository (`../AC6502-CRT`), for
-  `make check-copies`.
+- [AC6502-CRT](https://github.com/AC6502/AC6502-CRT), [AC6502-PRG](https://github.com/AC6502/AC6502-PRG),
+  [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) and [AC6502-C](https://github.com/AC6502/AC6502-C) checked out
+  beside this repository (`../AC6502-CRT` and so on), for `make check-copies`.
 - To change `6502.inc` or `6502-VDP.inc`: [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) and
   [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) beside it too, for `tools/check-include.py`.
 - To change a KIM program: [AC6502-KIM](https://github.com/AC6502/AC6502-KIM), and a KIM or the
@@ -66,7 +67,8 @@ the new listings with the change.
 
 ## Checks
 
-- **`make check-copies`** at the top level: the two ACE includes and the four banked configs still match AC6502-CRT's.
+- **`make check-copies`** at the top level: the two ACE includes still match their copies in AC6502-CRT, AC6502-PRG,
+  AC6502-BIN and AC6502-C, and the four banked configs still match AC6502-CRT's.
 - **`tools/check-include.py`** after any change to `6502.inc` or `6502-VDP.inc`: the include's contents agree with a
   build of a BIOS tag and with AC6502-PICOVDP's `SPEC.md`. The comment at the top of the script shows how to run it.
 - **`node Tests/kimctl.mjs programs`** in AC6502-KIM after changing a KIM program or `6502-KIM.inc`: it builds every

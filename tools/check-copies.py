@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check this repository's copied files against the repository that owns them.
 
-    check-copies.py [--crt PATH] [--list]
+    check-copies.py [--crt PATH] [--prg PATH] [--bin PATH] [--c PATH] [--list]
 
 Several files here are copies. They are not generated, not included from
 elsewhere at build time, and nothing at build time notices when they go stale —
@@ -13,13 +13,16 @@ wrong bank. This compares each copy with its original and says which moved.
     6502-512K.cfg        stale one, which is the check upstream of this one)
     6502-1M.cfg
 
-    6502.inc            AC6502-CRT, but only as a peer: these two have no
-    6502-VDP.inc        generator and no owning repository. AC6502-ASM,
-                        AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C hold
-                        the same bytes and a change is made in all five.
-                        check-include.py is what checks their CONTENTS against
-                        a BIOS build; this only checks that the copies here
-                        and in AC6502-CRT still agree.
+    6502.inc            AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C, as
+    6502-VDP.inc        peers: these two have no generator and no owning
+                        repository. All five repositories hold the same bytes
+                        and a change is made in all five. check-include.py is
+                        what checks their CONTENTS against a BIOS build; this
+                        only checks that the copy here and the four others
+                        still agree.
+
+Each repository is found beside this one (../AC6502-CRT and so on), or where
+its option points.
 
 6502-16K.cfg is deliberately absent: it is this repository's own file. It says
 in prose what AC6502-CRT's 6502.cfg says in the same MEMORY block, and the two
@@ -32,14 +35,24 @@ import argparse
 import pathlib
 import sys
 
-# (file name, attribute of args holding the upstream checkout, why)
+# The other repositories: (attribute of args, directory name beside this one)
+REPOS = [
+    ("crt", "AC6502-CRT"),
+    ("prg", "AC6502-PRG"),
+    ("bin", "AC6502-BIN"),
+    ("c", "AC6502-C"),
+]
+
+PEERS = [attr for attr, _ in REPOS]
+
+# (file name, attributes of args holding the checkouts it is compared with, why)
 COPIES = [
-    ("6502-128K.cfg", "crt", "generated"),
-    ("6502-256K.cfg", "crt", "generated"),
-    ("6502-512K.cfg", "crt", "generated"),
-    ("6502-1M.cfg", "crt", "generated"),
-    ("6502.inc", "crt", "peer"),
-    ("6502-VDP.inc", "crt", "peer"),
+    ("6502-128K.cfg", ["crt"], "generated"),
+    ("6502-256K.cfg", ["crt"], "generated"),
+    ("6502-512K.cfg", ["crt"], "generated"),
+    ("6502-1M.cfg", ["crt"], "generated"),
+    ("6502.inc", PEERS, "peer"),
+    ("6502-VDP.inc", PEERS, "peer"),
 ]
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -47,30 +60,34 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--crt", default=str(HERE.parent / "AC6502-CRT"),
-                    help="an AC6502-CRT checkout (default: ../AC6502-CRT)")
+    for attr, repo in REPOS:
+        ap.add_argument(f"--{attr}", default=str(HERE.parent / repo),
+                        help=f"an {repo} checkout (default: ../{repo})")
     ap.add_argument("--list", action="store_true", help="list the copies and exit")
     args = ap.parse_args()
 
     if args.list:
-        for name, repo, why in COPIES:
-            print(f"{name}\t{getattr(args, repo)}\t{why}")
+        for name, repos, why in COPIES:
+            for repo in repos:
+                print(f"{name}\t{getattr(args, repo)}\t{why}")
         return 0
 
     same = []
     problems = []
-    for name, repo, why in COPIES:
+    for name, repos, why in COPIES:
         mine = HERE / name
-        theirs = pathlib.Path(getattr(args, repo)) / name
         if not mine.exists():
             problems.append(f"{name}: missing here")
-        elif not theirs.exists():
-            problems.append(f"{name}: no original at {theirs}")
-        elif mine.read_bytes() != theirs.read_bytes():
-            problems.append(f"{name}: differs from {theirs} ({why}) — "
-                            f"here {mine.stat().st_size}, there {theirs.stat().st_size} bytes")
-        else:
-            same.append(name)
+            continue
+        for repo in repos:
+            theirs = pathlib.Path(getattr(args, repo)) / name
+            if not theirs.exists():
+                problems.append(f"{name}: no copy at {theirs}")
+            elif mine.read_bytes() != theirs.read_bytes():
+                problems.append(f"{name}: differs from {theirs} ({why}) — "
+                                f"here {mine.stat().st_size}, there {theirs.stat().st_size} bytes")
+            else:
+                same.append(f"{name} = {theirs}")
 
     for p in problems:
         print(p)
