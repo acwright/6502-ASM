@@ -14,11 +14,12 @@ wrong bank. This compares each copy with its original and says which moved.
     6502-1M.cfg
 
     6502.inc            AC6502-CRT, but only as a peer: these two have no
-    6502-VDP.inc        generator and no owning repository. AC6502-ASM, AC6502-CRT
-                        and AC6502-C hold the same bytes and a change is made in
-                        all three. check-include.py is what checks their
-                        CONTENTS against a BIOS build; this only checks that
-                        the three copies still agree.
+    6502-VDP.inc        generator and no owning repository. AC6502-ASM,
+                        AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C hold
+                        the same bytes and a change is made in all five.
+                        check-include.py is what checks their CONTENTS against
+                        a BIOS build; this only checks that the copies here
+                        and in AC6502-CRT still agree.
 
 6502-16K.cfg is deliberately absent: it is this repository's own file. It says
 in prose what AC6502-CRT's 6502.cfg says in the same MEMORY block, and the two

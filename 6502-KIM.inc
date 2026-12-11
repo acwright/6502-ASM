@@ -101,6 +101,17 @@ ZP_FREE_HI_END      = $FF                ; Last one — 174 bytes
 ;   DRAIN IT EVERY FRAME, HIT OR MISS.  It is a latch, not a queue, and
 ;   nothing in it expires.  A press you ignore is still sitting there three
 ;   frames later, and it will be delivered at the worst possible moment.
+;
+;   NEVER LEAVE INTERRUPTS DISABLED.  ESC reaches the KC Monitor through the
+;   same interrupt, so a program that sits with I set can only be stopped
+;   with RESET.  To close the race between taking KEY_CODE and clearing
+;   KEY_READY, wrap those few instructions in a short SEI/CLI pair, and
+;   nothing else:
+;
+;       sei                    ; a press can't land between the two
+;       lda KEY_CODE
+;       stz KEY_READY
+;       cli                    ; and interrupts are on again at once
 
 KEY_CODE            := $44               ; Encoder code of the press waiting
 KEY_READY           := $45               ; Non-zero when a press is waiting

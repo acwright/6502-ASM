@@ -65,8 +65,8 @@ make VDP=1      # the build for an AC6502-PICOVDP on BIOS 2.x, where a program h
 - **[docs/building.md](docs/building.md):** the tools, every make target, and which include file and linker
   configuration each program uses: `6502.inc`, `6502-VDP.inc` and `6502-KIM.inc`, and the ROM and Flash Cart
   configurations.
-- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** adding a program of your own.
-- **[AGENTS.md](AGENTS.md):** the files this repository shares with others, and the checks that keep them the same.
+- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** adding a program of your own, the files this repository shares
+  with others, and the checks that keep them the same.
 
 To start a program of your own, take a template: [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) for a program
 loaded from BASIC, [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) for a cartridge or a Flash Cart, or

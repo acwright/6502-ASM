@@ -108,6 +108,17 @@ Current file: BitRally.asm
 000000r 2               ;   DRAIN IT EVERY FRAME, HIT OR MISS.  It is a latch, not a queue, and
 000000r 2               ;   nothing in it expires.  A press you ignore is still sitting there three
 000000r 2               ;   frames later, and it will be delivered at the worst possible moment.
+000000r 2               ;
+000000r 2               ;   NEVER LEAVE INTERRUPTS DISABLED.  ESC reaches the KC Monitor through the
+000000r 2               ;   same interrupt, so a program that sits with I set can only be stopped
+000000r 2               ;   with RESET.  To close the race between taking KEY_CODE and clearing
+000000r 2               ;   KEY_READY, wrap those few instructions in a short SEI/CLI pair, and
+000000r 2               ;   nothing else:
+000000r 2               ;
+000000r 2               ;       sei                    ; a press can't land between the two
+000000r 2               ;       lda KEY_CODE
+000000r 2               ;       stz KEY_READY
+000000r 2               ;       cli                    ; and interrupts are on again at once
 000000r 2               
 000000r 2               KEY_CODE            := $44               ; Encoder code of the press waiting
 000000r 2               KEY_READY           := $45               ; Non-zero when a press is waiting
