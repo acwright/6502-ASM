@@ -6,9 +6,12 @@ A program here is a directory: the top-level Makefile picks up anything with a
 1. **Start from a template.** Take [AC6502-PRG](https://github.com/AC6502/AC6502-PRG),
    [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) or
    [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) depending on what you are
-   building, and copy its source and Makefile into a new directory here. Name
-   the directory after the program in CamelCase — `HelloWorld`, `BankedDemo` —
-   and give the source and the files it builds the same name.
+   building, and copy its source and Makefile into a new directory here. There
+   is no template for the KIM: a KIM program starts from the nearest existing
+   KIM program in this repository ([the README](../README.md#for-the-kim)
+   lists them). Name the directory after the program in CamelCase —
+   `HelloWorld`, `BankedDemo` — and give the source and the files it builds
+   the same name.
 2. **Use the shared includes and configs.** Your Makefile reaches `../6502.inc`
    (or `../6502-VDP.inc`, or `../6502-KIM.inc`) and `../6502.cfg` at the top
    level rather than keeping copies of its own. Those top-level files are the
