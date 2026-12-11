@@ -44,7 +44,7 @@ Current file: HelloWorld.asm
 000000r 2               ;   Kernal entry, a RAM variable, an HW_* flag) is BIOS.inc's own, as in
 000000r 2               ;   VdpLoadFont and VDP_CAPS.  BIOS.inc's VDP_* names for SPEC values are
 000000r 2               ;   internal to the BIOS and are not repeated here, so VDP_* in this file is
-000000r 2               ;   only ever a Kernal RAM variable.  tools/check-include.py enforces that.
+000000r 2               ;   only ever a Kernal RAM variable.  AC6502-FORGE checks that.
 000000r 2               ;
 000000r 2               ;   MEMORY MAP
 000000r 2               ;   ----------

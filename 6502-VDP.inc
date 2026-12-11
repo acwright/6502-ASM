@@ -34,7 +34,7 @@
 ;   Kernal entry, a RAM variable, an HW_* flag) is BIOS.inc's own, as in
 ;   VdpLoadFont and VDP_CAPS.  BIOS.inc's VDP_* names for SPEC values are
 ;   internal to the BIOS and are not repeated here, so VDP_* in this file is
-;   only ever a Kernal RAM variable.  tools/check-include.py enforces that.
+;   only ever a Kernal RAM variable.  AC6502-FORGE checks that.
 ;
 ;   MEMORY MAP
 ;   ----------

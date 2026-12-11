@@ -73,10 +73,6 @@ Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) a
 Not every program offers every target: `woz` and `cf` belong to programs
 loaded into RAM, and `eeprom`, `flash` and `all-flash` to cartridges.
 
-At the top level, `make check-copies` checks the files this repository holds a
-copy of — the two ACE includes and the four banked cartridge configs — against
-the other repositories that hold them.
-
 ## Example
 
 ```bash
@@ -125,12 +121,11 @@ order, so `diff 6502.inc 6502-VDP.inc` shows what 2.x changed:
   `$A000-$BFFF`, and the font is the card's own, loaded by `InitVideo`.
 
 Names for things the SPEC defines are `VC_*`; names for things the BIOS
-defines are copied from the BIOS's `BIOS.inc`. `tools/check-include.py`
-checks the file against a build of a BIOS tag and the SPEC's tables.
+defines are copied from the BIOS's `BIOS.inc`.
+[AC6502-FORGE](https://github.com/AC6502/AC6502-FORGE) checks the file against a build of a BIOS tag and the SPEC's tables.
 
 Both ACE includes are kept identical across the repositories that ship a copy
-(AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C). `make check-copies` compares this
-repository's with all four and fails if any has drifted apart.
+(AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C).
 
 `6502-KIM.inc` describes the KIM, which is not a stock ACE. The Keypad Card
 overlays `$C000-$FFFF` and is decoded before ROM, so the machine boots into a
@@ -217,8 +212,7 @@ With `VDP=1` the `-VDP` comes first: `make VDP=1 FLASH=512K` is
 is what the machine reads** — everything that loads a `.crt` picks the mapper
 from the byte count and only warns when the name disagrees.
 
-The four configs are copies of AC6502-CRT's, which generates them, and
-`make check-copies` fails on a stale one. The segment name in them is the
+The four configs are copies of AC6502-CRT's, which generates them. The segment name in them is the
 value you write to the bank register: `.segment "BANK07"` is reached with
 `lda #$07`. `BankedDemo` is the worked example, and the AC6502-DOCS chapter
 [Bigger cartridges](https://docs.ac6502.org/assembly/flash-carts)

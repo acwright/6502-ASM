@@ -6,11 +6,6 @@ For anyone changing this repository's files. To build or run a program, the [REA
 
 - The tools in [Building the programs](building.md#prerequisites): cc65, bin2woz for the `.woz` files, and cffs and the
   `6502` command for the programs that load from BASIC.
-- [AC6502-CRT](https://github.com/AC6502/AC6502-CRT), [AC6502-PRG](https://github.com/AC6502/AC6502-PRG),
-  [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) and [AC6502-C](https://github.com/AC6502/AC6502-C) checked out
-  beside this repository (`../AC6502-CRT` and so on), for `make check-copies`.
-- To change `6502.inc` or `6502-VDP.inc`: [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) and
-  [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) beside it too, for `tools/check-include.py`.
 - To change a KIM program: [AC6502-KIM](https://github.com/AC6502/AC6502-KIM), and a KIM or the
   [AC6502-KIMULATOR](https://github.com/AC6502/AC6502-KIMULATOR) to run it on.
 
@@ -31,8 +26,8 @@ A program here is a directory: the top-level Makefile picks up anything with a
 2. **Use the shared includes and configs.** Your Makefile reaches `../6502.inc`
    (or `../6502-VDP.inc`, or `../6502-KIM.inc`) and `../6502.cfg` at the top
    level rather than keeping copies of its own. Those top-level files are the
-   ones `make check-copies` compares against the repositories that own them,
-   and a private copy quietly misses that check. Copying the nearest existing
+   ones compared with the repositories that own them, and a private copy
+   quietly misses that check. Copying the nearest existing
    Makefile and changing the program name gets this right by default.
 3. **Keep the usual targets working.** Every directory answers `make`,
    `make view` and `make clean`, plus whichever of `woz`, `cf`, `run`,
@@ -67,10 +62,11 @@ the new listings with the change.
 
 ## Checks
 
-- **`make check-copies`** at the top level: the two ACE includes still match their copies in AC6502-CRT, AC6502-PRG,
-  AC6502-BIN and AC6502-C, and the four banked configs still match AC6502-CRT's.
-- **`tools/check-include.py`** after any change to `6502.inc` or `6502-VDP.inc`: the include's contents agree with a
-  build of a BIOS tag and with AC6502-PICOVDP's `SPEC.md`. The comment at the top of the script shows how to run it.
+- **The program you changed builds and runs:** `make`, then `make run` or the machine itself.
+- **The shared includes and the banked configs** are checked by us, when we take your pull request: that they still
+  match their copies in the other repositories, and that the includes agree with a build of the BIOS and with
+  AC6502-PICOVDP's `SPEC.md`. If you have [AC6502-FORGE](https://github.com/AC6502/AC6502-FORGE) beside the other repositories,
+  `forge check copies bios-include` is that check.
 - **`node Tests/kimctl.mjs programs`** in AC6502-KIM after changing a KIM program or `6502-KIM.inc`: it builds every
   program here that uses `6502-KIM.cfg`, loads it over serial and runs it, on the KIM or (with `--emu`) on the
   KIMULATOR. AC6502-KIM's [Tests/README.md](https://github.com/AC6502/AC6502-KIM/blob/main/Tests/README.md) has the
@@ -80,12 +76,12 @@ the new listings with the change.
 
 ## Conventions
 
-- **Some files are copies, kept identical with other repositories.** Change the original, then copy it.
+- **Some files are copies, kept identical with other repositories.** Change the original, and we copy it to the others.
 
   | File here | Original | Check |
   |---|---|---|
-  | `6502.inc`, `6502-VDP.inc` | the same bytes in AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C; a change is made in all of them | `make check-copies` |
-  | `6502-128K.cfg`, `6502-256K.cfg`, `6502-512K.cfg`, `6502-1M.cfg` | generated in AC6502-CRT | `make check-copies` |
+  | `6502.inc`, `6502-VDP.inc` | the same bytes in AC6502-CRT, AC6502-PRG, AC6502-BIN and AC6502-C; a change is made in all of them | `forge check copies/includes` |
+  | `6502-128K.cfg`, `6502-256K.cfg`, `6502-512K.cfg`, `6502-1M.cfg` | generated in AC6502-CRT | `forge check copies/cart-configs` |
   | `6502-16K.cfg`, `6502.cfg`, `6502-KIM.cfg`, `6502-KIM.inc` | this repository's own | none |
 
 - **Commit what the source builds:** the `.prg`, `.bin` or `.crt` and its `.lst`, for every build a program has.
